@@ -40,7 +40,7 @@ plan builds on these.
   real GUID. Also create a label from the item-create flow and check
   `itemlabels.id`.
 
-- [ ] **F-02 — Confirm the empty-lists-on-first-load fix, remove TEMP DIAGNOSTIC code**
+- [X] **F-02 — Confirm the empty-lists-on-first-load fix, remove TEMP DIAGNOSTIC code**
 
   **Deps:** none (the suspected fixes landed in commit `1291ec9` and are deployed;
   this item is the confirmation + cleanup)

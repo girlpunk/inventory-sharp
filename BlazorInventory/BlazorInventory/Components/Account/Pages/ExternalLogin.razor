@@ -108,14 +108,6 @@
             false,
             true);
 
-        // TEMP DIAGNOSTIC: confirm the external login callback outcome; remove once the login flow is verified.
-        Logger.LogWarning(
-            "DIAG external login callback: provider={Provider} key={Key} result={Result} returnUrl={ReturnUrl}",
-            _externalLoginInfo.LoginProvider,
-            _externalLoginInfo.ProviderKey,
-            result,
-            ReturnUrl);
-
         if (result.Succeeded)
         {
             Logger.LogInformation(
@@ -168,7 +160,7 @@
         }
 
         var errors = new List<ValidationResult>();
-        Validator.TryValidateObject(Input, new ValidationContext(Input), errors, validateAllProperties: true);
+        Validator.TryValidateObject(Input, new ValidationContext(Input), errors, true);
         if (errors.Count > 0)
         {
             _message = $"Error: {string.Join(", ", errors.Select(static error => error.ErrorMessage))}";

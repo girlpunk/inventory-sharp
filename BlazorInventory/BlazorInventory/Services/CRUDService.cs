@@ -35,16 +35,8 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
     public virtual async Task<ICollection<TViewModel>> List(CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken).ConfigureAwait(false);
-        var rawCount = await DbSet(dbContext).CountAsync(cancellationToken).ConfigureAwait(false);
 
-        var result = await DbSet(dbContext).ProjectToType<TViewModel>().ToListAsync(cancellationToken).ConfigureAwait(false);
-
-        // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-        Log.LogWarning(
-            "DIAG {Service}.List: rawCount={RawCount}, projectedCount={ProjectedCount}, sessionId={SessionId}",
-            typeof(TModel).Name, rawCount, result.Count, GetDiagnosticSessionId());
-
-        return result;
+        return await DbSet(dbContext).ProjectToType<TViewModel>().ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -59,19 +51,6 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
     /// How to access the database table
     /// </summary>
     public abstract Func<ApplicationDbContext, DbSet<TModel>> DbSet { get; }
-
-    // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-    private string GetDiagnosticSessionId()
-    {
-        try
-        {
-            return Services.GetRequiredService<ISessionResolver>().Session.Id;
-        }
-        catch (Exception e)
-        {
-            return $"(unresolved: {e.GetType().Name})";
-        }
-    }
 
     /// <summary>
     /// Update a database object

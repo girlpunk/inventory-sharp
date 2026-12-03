@@ -95,9 +95,6 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
 
         Invalidation.Defer(() =>
         {
-            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-            Log.LogWarning("DIAG LabelService.Scan invalidation: id={Id}", label.Id);
-
             _ = Get(label.Id, CancellationToken.None);
             _ = List(label.Id, CancellationToken.None);
         });
