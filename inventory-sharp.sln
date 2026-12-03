@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorInventory.Client", "B
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorInventory.Abstractions", "BlazorInventory.Abstractions\BlazorInventory.Abstractions.csproj", "{6ACCD5AD-3E1A-4AC7-9927-F52B90D7B551}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorInventory.Tests", "BlazorInventory.Tests\BlazorInventory.Tests.csproj", "{034AFE8D-FD82-482A-A188-98723BE12F7F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{6ACCD5AD-3E1A-4AC7-9927-F52B90D7B551}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6ACCD5AD-3E1A-4AC7-9927-F52B90D7B551}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6ACCD5AD-3E1A-4AC7-9927-F52B90D7B551}.Release|Any CPU.Build.0 = Release|Any CPU
+		{034AFE8D-FD82-482A-A188-98723BE12F7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{034AFE8D-FD82-482A-A188-98723BE12F7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{034AFE8D-FD82-482A-A188-98723BE12F7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{034AFE8D-FD82-482A-A188-98723BE12F7F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

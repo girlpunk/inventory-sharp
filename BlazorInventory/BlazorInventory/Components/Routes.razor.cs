@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace BlazorInventory.Components;
 
-public partial class Routes
+public sealed partial class Routes
 {
     [Parameter] public string SessionId { get; set; } = "";
     [Parameter] public string RenderModeKey { get; set; } = "";

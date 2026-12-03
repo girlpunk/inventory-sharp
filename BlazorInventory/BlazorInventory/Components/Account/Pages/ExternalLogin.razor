@@ -28,14 +28,14 @@
     <div class="ant-form-item">
         <label class="ant-form-item-label" for="register-email">Username</label>
         <div class="ant-form-item-control">
-            <Input @bind-Value="Input.Username" Name="Username" Id="register-username" Placeholder="Please enter your username." aria-required="true"/>
+            <Input @bind-Value="Input.Username" name="Username" Id="register-username" Placeholder="Please enter your username." aria-required="true"/>
         </div>
     </div>
 
     <div class="ant-form-item">
         <label class="ant-form-item-label" for="register-email">Email</label>
         <div class="ant-form-item-control">
-            <Input @bind-Value="Input.Email" Name="Email" Id="register-email" AutoCompleteType="AutoCompleteType.Email" Placeholder="Please enter your email."/>
+            <Input @bind-Value="Input.Email" name="Email" Id="register-email" AutoCompleteType="AutoCompleteType.Email" Placeholder="Please enter your email."/>
         </div>
     </div>
 
@@ -52,7 +52,7 @@
     private HttpContext HttpContext { get; set; } = default!;
 
     [SupplyParameterFromForm]
-    private InputModel Input { get; set; } = new();
+    private InputModel? Input { get; set; }
 
     [SupplyParameterFromQuery]
     private string? RemoteError { get; set; }
@@ -145,8 +145,8 @@
         }
 
         // If the user does not have an account, then ask the user to create an account.
-        Input.Email = _externalLoginInfo.Principal.FindFirstValue(ClaimTypes.Email) ?? "";
-        Input.Username = _externalLoginInfo.Principal.FindFirstValue("preferred_username") ?? "";
+        Input?.Email = _externalLoginInfo.Principal.FindFirstValue(ClaimTypes.Email) ?? "";
+        Input?.Username = _externalLoginInfo.Principal.FindFirstValue("preferred_username") ?? "";
 
         // See if we have all the details from the IDP
         await OnValidSubmitAsync();
