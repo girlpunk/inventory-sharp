@@ -13,4 +13,7 @@ public interface IItemService : ICRUDService<ItemView>
     /// <param name="cancellationToken">Cancellation token</param>
     [ComputeMethod]
     public Task<ICollection<ItemView>> ListChildren(Guid id, CancellationToken cancellationToken = default);
+
+    [ComputeMethod]
+    public Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default);
 }

@@ -14,8 +14,8 @@
 
 @if (State.ValueOrDefault != null)
 {
-    Logger.LogDebug($"State is {State}");
-    Logger.LogDebug($"Value is {State.Value}");
+    Logger.LogDebug("State is {ComputedState}", State);
+    Logger.LogDebug("Value is {StateValue}", State.Value);
 
     <Card>
         <Descriptions Bordered Title="Item Details" Size="DescriptionsSize.Middle">
@@ -26,7 +26,11 @@
             <DescriptionsItem Title="Tags"><TagsWidget ItemId="@Id"/></DescriptionsItem>
         </Descriptions>
 
-        <Button Danger @onclick="@Delete">Delete</Button>
+        <Popconfirm Title="Are you sure delete this task?"
+                    OnConfirm="@Delete"
+                    CancelButtonProps="null">
+            <Button Danger>Delete</Button>
+        </Popconfirm>
     </Card>
 
     <Card>

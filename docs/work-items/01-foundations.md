@@ -151,7 +151,7 @@ plan builds on these.
   test environment, create an item, then edit it; confirm `updated` moved past
   `created`.
 
-- [ ] **F-05 — UI cleanup: demo menu, placeholder search, demo footer**
+- [X] **F-05 — UI cleanup: demo menu, placeholder search, demo footer**
 
   **Deps:** none (the full multi-field search lands later as I-04)
 

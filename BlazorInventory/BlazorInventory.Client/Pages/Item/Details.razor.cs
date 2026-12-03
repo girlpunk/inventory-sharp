@@ -13,7 +13,7 @@ public sealed partial class Details
     [Parameter]
     public Guid Id { get; set; }
 
-    [Inject] private ILogger<Details> Logger { get; set; }
+    [Inject] private ILogger<Details> Logger { get; set; } = null!;
 
     /// <inheritdoc />
     protected override async Task<ItemView> ComputeState(CancellationToken cancellationToken)
@@ -21,18 +21,16 @@ public sealed partial class Details
         Logger.LogDebug("Item Details Compute Called");
         var item = await ItemService.Get(Id, cancellationToken);
 
-        Logger.LogDebug($"Item Details Compute Completed: {item}");
+        Logger.LogDebug("Item Details Compute Completed: {ItemView}", item);
         return item;
     }
 
     private async Task Delete()
     {
-        //TODO: Verification popup
-
         await Commander.Run(new DeleteCommand<ItemView>
         {
             Obj = State.Value
-        });
+        }).ConfigureAwait(false);
 
         NavigationManager.NavigateTo("/Item/");
     }

@@ -27,6 +27,9 @@
         <RepositoryUrl>https://github.com/girlpunk/inventory-sharp.git</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+
     </PropertyGroup>
 
     <ItemGroup>

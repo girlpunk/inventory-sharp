@@ -34,6 +34,18 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
     public virtual async Task<ICollection<ItemView>> ListChildren(Guid id, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await dbContext.Items.Where(i => i.ParentId == id).ProjectToType<ItemView>().ToListAsync(cancellationToken);
+        return await dbContext.Items.Where(i => i.ParentId == id).ProjectToType<ItemView>().ToListAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default)
+    {
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
+        return await dbContext.Items
+            .Where(i =>
+                (i.Name != null && i.Name.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase))
+                || (i.Description != null && i.Description.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase)))
+            .ProjectToType<ItemView>()
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
     }
 }
