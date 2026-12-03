@@ -67,6 +67,30 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasIndex(static f => f.Namespace)
             .IsUnique();
 
+        builder.Entity<ForeignServer>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
+        builder.Entity<Item>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
+        builder.Entity<ItemLabel>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
+        builder.Entity<ItemPhoto>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
+        builder.Entity<LabelScan>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
+        builder.Entity<Scanner>()
+            .Property(static p => p.Id)
+            .ValueGeneratedOnAdd();
+
         builder.Entity<ItemLabel>()
             .HasIndex(static l => new { l.ForeignServerId, l.Identifier })
             .IsUnique();

@@ -5,7 +5,7 @@ plan builds on these.
 
 ## Items
 
-- [ ] **F-01 — Generate a GUID on create (the ID bug)**
+- [X] **F-01 — Generate a GUID on create (the ID bug)**
 
   **Deps:** none
 
