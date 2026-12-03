@@ -1,12 +1,9 @@
-using MemoryPack;
-
 namespace BlazorInventory.Abstractions.ViewModels;
 
 /// <summary>
 /// Tag applied to an item
 /// </summary>
-[MemoryPackable]
-public partial record ItemTagView
+public record ItemTagView
 {
     /// <summary>
     /// Item the tag is applied to

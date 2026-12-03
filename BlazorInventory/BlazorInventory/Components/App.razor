@@ -26,7 +26,7 @@
 </head>
 
 <body>
-    <Routes @rendermode="PageRenderMode" SessionId="@_sessionId" RenderModeKey="@(_renderMode?.Key)"/>
+    <Routes @rendermode="PageRenderMode" SessionId="@_sessionId" />
 
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/AntDesign/js/ant-design-blazor.js"></script>
@@ -37,9 +37,7 @@
 </html>
 
 @code {
-    // @rendermode="@(_renderMode?.Mode)"
     private bool _isInitialized;
-    private RenderModeDef? _renderMode; // Static by default
     private string _authSchemas = "";
     private string _sessionId = "";
 
@@ -62,7 +60,6 @@
             if (HttpContext.AcceptsInteractiveRouting())
             {
                 Logger.LogDebug($"Trying to set render mode to {RenderModeEndpoint.GetRenderMode(HttpContext)}");
-                //_renderMode = RenderModeEndpoint.GetRenderMode(HttpContext);
             }
 
             _sessionId = SessionResolver.Session.Id;

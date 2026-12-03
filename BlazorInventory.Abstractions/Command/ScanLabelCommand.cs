@@ -1,14 +1,12 @@
 using ActualLab.CommandR;
 using BlazorInventory.Abstractions.Models;
 using BlazorInventory.Abstractions.Response;
-using MemoryPack;
 
 namespace BlazorInventory.Abstractions.Command;
 
 /// <summary>
 /// Scan a label, record details (if appropriate) and return information about the label, item, and scan
 /// </summary>
-[MemoryPackable]
 public sealed partial record ScanLabelCommand : ICommand<ScanLabelResult>
 {
     /// <summary>

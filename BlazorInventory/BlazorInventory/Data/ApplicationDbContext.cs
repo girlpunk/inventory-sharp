@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BlazorInventory.Data;
 
+/// <inheritdoc />
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
     /// <summary>
@@ -53,20 +54,20 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     // public DbSet<DbKeyValue> KeyValues { get; protected set; } = null!;
 
     /// <inheritdoc />
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder builder)
     {
-        ArgumentNullException.ThrowIfNull(modelBuilder);
+        ArgumentNullException.ThrowIfNull(builder);
 
-        base.OnModelCreating(modelBuilder);
+        base.OnModelCreating(builder);
 
-        modelBuilder.Entity<ItemTag>()
+        builder.Entity<ItemTag>()
             .HasKey(static e => new { e.ItemId, e.Tag });
 
-        modelBuilder.Entity<ForeignServer>()
+        builder.Entity<ForeignServer>()
             .HasIndex(static f => f.Namespace)
             .IsUnique();
 
-        modelBuilder.Entity<ItemLabel>()
+        builder.Entity<ItemLabel>()
             .HasIndex(static l => new { l.ForeignServerId, l.Identifier })
             .IsUnique();
     }

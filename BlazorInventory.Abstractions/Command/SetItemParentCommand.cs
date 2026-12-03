@@ -1,13 +1,11 @@
 using System.Reactive;
 using ActualLab.CommandR;
-using MemoryPack;
 
 namespace BlazorInventory.Abstractions.Command;
 
 /// <summary>
 /// Set the parent of an item
 /// </summary>
-[MemoryPackable]
 public sealed partial record SetItemParentCommand : ICommand<Unit>
 {
     /// <summary>

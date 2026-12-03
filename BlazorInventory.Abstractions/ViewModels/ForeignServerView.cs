@@ -1,13 +1,10 @@
-using MemoryPack;
-
 namespace BlazorInventory.Abstractions.ViewModels;
 
 /// <inheritdoc cref="BaseViewModel" />
 /// <summary>
 /// Represents a remote server that labels can belong to
 /// </summary>
-[MemoryPackable]
-public sealed partial record ForeignServerView : BaseViewModel
+public sealed record ForeignServerView : BaseViewModel
 {
     /// <summary>
     /// Namespace found in QR style labels

@@ -1,13 +1,10 @@
-using MemoryPack;
-
 namespace BlazorInventory.Abstractions.ViewModels;
 
 /// <inheritdoc cref="BaseViewModel" />
 /// <summary>
 /// Photo of an item
 /// </summary>
-[MemoryPackable]
-public partial record ItemPhotoView : BaseViewModel
+public record ItemPhotoView : BaseViewModel
 {
     /// <summary>
     /// Item the photo relates to

@@ -1,5 +1,4 @@
 using ActualLab;
-using ActualLab.Collections;
 using ActualLab.CommandR;
 using ActualLab.Fusion;
 using ActualLab.Fusion.EntityFramework;
@@ -12,8 +11,6 @@ using BlazorInventory.Data;
 using BlazorInventory.Data.Models;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace BlazorInventory.Services;
 
@@ -29,18 +26,18 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
     [ComputeMethod]
     public virtual async Task<int> Count(CancellationToken cancellationToken = default)
     {
-        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await DbSet(dbContext).CountAsync(cancellationToken);
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken).ConfigureAwait(false);
+        return await DbSet(dbContext).CountAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
     [ComputeMethod]
     public virtual async Task<ICollection<TViewModel>> List(CancellationToken cancellationToken = default)
     {
-        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        var rawCount = await DbSet(dbContext).CountAsync(cancellationToken);
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken).ConfigureAwait(false);
+        var rawCount = await DbSet(dbContext).CountAsync(cancellationToken).ConfigureAwait(false);
 
-        var result = await DbSet(dbContext).ProjectToType<TViewModel>().ToListAsync(cancellationToken);
+        var result = await DbSet(dbContext).ProjectToType<TViewModel>().ToListAsync(cancellationToken).ConfigureAwait(false);
 
         // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
         Log.LogWarning(
@@ -54,8 +51,8 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
     [ComputeMethod]
     public virtual async Task<TViewModel> Get(Guid id, CancellationToken cancellationToken = default)
     {
-        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await DbSet(dbContext).Where(i => i.Id == id).ProjectToType<TViewModel>().SingleAsync(cancellationToken);
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken).ConfigureAwait(false);
+        return await DbSet(dbContext).Where(i => i.Id == id).ProjectToType<TViewModel>().SingleAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -92,65 +89,40 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
         var context = CommandContext.GetCurrent();
         DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
 
-        if (Invalidation.IsActive)
+        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken).ConfigureAwait(false);
+
+        TModel? item;
+        if (command.Obj.Id == null)
         {
-            var id = context.Operation.Items.KeylessGet<Guid>();
+            item = (TModel) typeof(TModel).CreateInstance();
 
-            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-            Log.LogWarning(
-                "DIAG {Service}.Update invalidation: keylessId={KeylessId}, objId={ObjId}",
-                typeof(TModel).Name, id, command.Obj.Id);
+            DoUpdate(command.Obj, item);
+            DbSet(dbContext).Add(item);
+        }
+        else
+        {
+            item = await DbSet(dbContext).FindAsync(DbKey.Compose(command.Obj.Id), cancellationToken).ConfigureAwait(false);
 
-            _ = Get(id, CancellationToken.None);
+            if (item != null)
+                DoUpdate(command.Obj, item);
+            else
+                throw new InvalidOperationException("Could not find object to update");
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+
+        Invalidation.Defer(() =>
+        {
+            _ = Get(item.Id, CancellationToken.None);
             _ = List(CancellationToken.None);
 
             if (command.Obj.Id == null)
                 _ = Count(CancellationToken.None);
             else
                 _ = Get(command.Obj.Id.Value, CancellationToken.None);
+        });
 
-            return null!;
-        }
-
-        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken);
-
-        if (command.Obj.Id == null)
-        {
-            var item = (TModel) typeof(TModel).CreateInstance();
-
-            DoUpdate(command.Obj, item);
-            DbSet(dbContext).Add(item);
-            await dbContext.SaveChangesAsync(cancellationToken);
-
-            context.Operation.Items.KeylessSet(item.Id);
-
-            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-            Log.LogWarning(
-                "DIAG {Service}.Update(create): saved itemId={ItemId}, keylessId={KeylessId}",
-                typeof(TModel).Name, item.Id, context.Operation.Items.KeylessGet<Guid>());
-
-            return item.Adapt<TViewModel>();
-        }
-        else
-        {
-            var item = await DbSet(dbContext).FindAsync(DbKey.Compose(command.Obj.Id), cancellationToken);
-
-            if (item != null)
-                DoUpdate(command.Obj, item);
-            else
-                throw new InvalidOperationException("Could not find object to update");
-
-            await dbContext.SaveChangesAsync(cancellationToken);
-
-            context.Operation.Items.KeylessSet(item.Id);
-
-            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-            Log.LogWarning(
-                "DIAG {Service}.Update(update): saved itemId={ItemId}, keylessId={KeylessId}",
-                typeof(TModel).Name, item.Id, context.Operation.Items.KeylessGet<Guid>());
-
-            return item.Adapt<TViewModel>();
-        }
+        return item.Adapt<TViewModel>();
     }
 
     // /// <inheritdoc />
@@ -195,22 +167,21 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
         var context = CommandContext.GetCurrent();
         DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
 
-        if (Invalidation.IsActive)
-        {
-            _ = Get(command.Obj.Id.Value, CancellationToken.None);
-            _ = List(CancellationToken.None);
-            _ = Count(CancellationToken.None);
-            return;
-        }
+        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken).ConfigureAwait(false);
 
-        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken);
-
-        var item = await DbSet(dbContext).FindAsync(DbKey.Compose(command.Obj.Id), cancellationToken);
+        var item = await DbSet(dbContext).FindAsync(DbKey.Compose(command.Obj.Id), cancellationToken).ConfigureAwait(false);
 
         if (item == null)
             throw new InvalidOperationException("Could not find object to delete");
 
         DbSet(dbContext).Remove(item);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+
+        Invalidation.Defer(() =>
+        {
+            _ = Get(command.Obj.Id.Value, CancellationToken.None);
+            _ = List(CancellationToken.None);
+            _ = Count(CancellationToken.None);
+        });
     }
 }

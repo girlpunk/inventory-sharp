@@ -1,12 +1,10 @@
 using BlazorInventory.Abstractions.ViewModels;
-using MemoryPack;
 
 namespace BlazorInventory.Abstractions.Response;
 
 /// <summary>
 /// Results of completing a scan
 /// </summary>
-[MemoryPackable]
 public sealed partial record ScanLabelResult
 {
     /// <summary>

@@ -29,7 +29,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="ActualLab.Fusion" Version="14.3.34" />
+        <PackageReference Include="ActualLab.Fusion" Version="16.1.13" />
         <PackageReference Include="AsyncFixer" Version="2.1.0">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
@@ -43,24 +43,24 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Meziantou.Analyzer" Version="3.0.191">
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.344">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Meziantou.Analyzer.Annotations" Version="1.7.0" />
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400">
+        <PackageReference Include="Meziantou.Analyzer.Annotations" Version="1.8.0" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.Analyzers" Version="5.0.0">
+        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.CodeFixes" Version="5.0.0">
+        <PackageReference Include="Roslynator.CodeFixes" Version="5.0.1">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.0">
+        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -68,8 +68,7 @@
 
     <!-- Roslyn generators/analyzers -->
     <ItemGroup>
-        <PackageReference Include="ActualLab.Generators" PrivateAssets="all" Version="14.3.34" />
-        <PackageReference Include="MemoryPack.Generator" PrivateAssets="all" Version="1.21.4" />
+        <PackageReference Include="ActualLab.Generators" PrivateAssets="all" Version="16.1.13" />
     </ItemGroup>
 
 </Project>

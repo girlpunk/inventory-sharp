@@ -1,5 +1,4 @@
 using BlazorInventory.Abstractions.Models;
-using MemoryPack;
 
 namespace BlazorInventory.Abstractions.ViewModels;
 
@@ -7,8 +6,8 @@ namespace BlazorInventory.Abstractions.ViewModels;
 /// <summary>
 /// Label scanner
 /// </summary>
-[MemoryPackable]
-public partial record ScannerView : BaseViewModel
+[Serializable]
+public record ScannerView : BaseViewModel
 {
     /// <summary>
     /// Name of the scanner

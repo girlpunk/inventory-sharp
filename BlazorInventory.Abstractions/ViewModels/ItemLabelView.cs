@@ -1,5 +1,4 @@
 using BlazorInventory.Abstractions.Models;
-using MemoryPack;
 
 namespace BlazorInventory.Abstractions.ViewModels;
 
@@ -7,8 +6,7 @@ namespace BlazorInventory.Abstractions.ViewModels;
 /// <summary>
 /// Label attached to an item
 /// </summary>
-[MemoryPackable]
-public partial record ItemLabelView : BaseViewModel
+public record ItemLabelView : BaseViewModel
 {
     /// <summary>
     /// Item the label is associated with

@@ -1,13 +1,10 @@
-using MemoryPack;
-
 namespace BlazorInventory.Abstractions.ViewModels;
 
 /// <inheritdoc />
 /// <summary>
 /// Item that can be tracked
 /// </summary>
-[MemoryPackable]
-public partial record ItemView : BaseViewModel
+public record ItemView : BaseViewModel
 {
     /// <summary>
     /// Name of the item

@@ -1,5 +1,4 @@
 using ActualLab;
-using ActualLab.Collections;
 using ActualLab.CommandR;
 using ActualLab.Fusion;
 using ActualLab.Fusion.EntityFramework.Operations;
@@ -11,7 +10,6 @@ using BlazorInventory.Data;
 using BlazorInventory.Data.Models;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 namespace BlazorInventory.Services;
 
@@ -45,25 +43,7 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
         var context = CommandContext.GetCurrent();
         DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
 
-        if (Invalidation.IsActive)
-        {
-            if (!command.CreateScanRecord) return null!;
-
-            var id = context.Operation.Items.Get<Guid?>("id", null);
-
-            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
-            Log.LogWarning("DIAG LabelService.Scan invalidation: id={Id}", id);
-
-            if (id == null)
-                return null!;
-
-            _ = Get(id.Value, CancellationToken.None);
-            _ = List(id.Value, CancellationToken.None);
-
-            return null!;
-        }
-
-        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken);
+        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken).ConfigureAwait(false);
 
         ItemLabel? label;
 
@@ -71,7 +51,7 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
         {
             label = await dbContext.ItemLabels
                 .Include(static l => l.Item).ThenInclude(static item => item.Parent)
-                .SingleOrDefaultAsync(l => l.Id == command.LabelId, cancellationToken);
+                .SingleOrDefaultAsync(l => l.Id == command.LabelId, cancellationToken).ConfigureAwait(false);
         }
         else
         {
@@ -90,14 +70,14 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
                     .SingleOrDefaultAsync(l =>
                         (l.ForeignServer == null && l.Identifier == command.Identifier) ||
                         (l.ForeignServer != null && l.ForeignServer.Namespace == url.Host &&
-                         l.Identifier == url.AbsolutePath), cancellationToken);
+                         l.Identifier == url.AbsolutePath), cancellationToken).ConfigureAwait(false);
             }
             else
             {
                 label = await dbContext.ItemLabels
                     .Include(static l => l.Item)
                     .ThenInclude(static item => item.Parent)
-                    .SingleOrDefaultAsync(l => l.ForeignServer == null && l.Identifier == command.Identifier, cancellationToken);
+                    .SingleOrDefaultAsync(l => l.ForeignServer == null && l.Identifier == command.Identifier, cancellationToken).ConfigureAwait(false);
             }
         }
 
@@ -113,10 +93,16 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
         if (!command.CreateScanRecord)
             return result;
 
-        // The invalidation pass of this command reads "id" from the operation items.
-        context.Operation.Items.Set("id", label.Id);
+        Invalidation.Defer(() =>
+        {
+            // TEMP DIAGNOSTIC: remove once the empty-list-on-first-load bug is resolved.
+            Log.LogWarning("DIAG LabelService.Scan invalidation: id={Id}", label.Id);
 
-        var scanner = await dbContext.Scanners.SingleOrDefaultAsync(s => s.Id == command.ScannerId, cancellationToken);
+            _ = Get(label.Id, CancellationToken.None);
+            _ = List(label.Id, CancellationToken.None);
+        });
+
+        var scanner = await dbContext.Scanners.SingleOrDefaultAsync(s => s.Id == command.ScannerId, cancellationToken).ConfigureAwait(false);
 
         var scanRecord = new LabelScan()
         {
@@ -131,13 +117,15 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
         dbContext.LabelScans.Add(scanRecord);
 
         if (scanner?.ParentItemId != null)
+        {
             await context.Commander.Call(new SetItemParentCommand
             {
                 ItemId = label.ItemId,
                 ParentId = scanner.ParentItemId.Value
-            }, cancellationToken);
+            }, cancellationToken).ConfigureAwait(false);
+        }
 
-        await dbContext.SaveChangesAsync(cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
         result.Scan = scanRecord.Adapt<LabelScanView>();
         result.Scanner = scanner?.Adapt<ScannerView>();
@@ -149,7 +137,7 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
     [ComputeMethod]
     public virtual async Task<ICollection<ItemLabelView>> List(Guid itemId, CancellationToken cancellationToken = default)
     {
-        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await DbSet(dbContext).Where(l => l.ItemId == itemId).ProjectToType<ItemLabelView>().ToListAsync(cancellationToken);
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken).ConfigureAwait(false);
+        return await DbSet(dbContext).Where(l => l.ItemId == itemId).ProjectToType<ItemLabelView>().ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 }

@@ -50,8 +50,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AntDesign" Version="1.6.0" />
-        <PackageReference Include="ActualLab.Fusion" Version="14.3.34" />
+        <PackageReference Include="AntDesign" Version="1.6.2" />
+        <PackageReference Include="ActualLab.Fusion" Version="16.1.13" />
         <PackageReference Include="AsyncFixer" Version="2.1.0">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
@@ -66,42 +66,43 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Meziantou.Analyzer" Version="3.0.191">
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.344">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Meziantou.Analyzer.Annotations" Version="1.7.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.5" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.5" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.5" />
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.5" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.5" />
-        <PackageReference Include="ActualLab.Fusion.Blazor" Version="14.3.34" />
-        <PackageReference Include="ActualLab.Fusion.Blazor.Authentication" Version="14.3.34" />
-        <PackageReference Include="ActualLab.Fusion.Ext.Contracts" Version="14.3.34" />
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400">
+        <PackageReference Include="Meziantou.Analyzer.Annotations" Version="1.8.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.15" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" />
+        <PackageReference Include="Microsoft.DotNet.HotReload.WebAssembly.Browser" Version="10.0.204" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
+        <PackageReference Include="ActualLab.Fusion.Blazor" Version="16.1.13" />
+        <PackageReference Include="ActualLab.Fusion.Blazor.Authentication" Version="16.1.13" />
+        <PackageReference Include="ActualLab.Fusion.Ext.Contracts" Version="16.1.13" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.Analyzers" Version="5.0.0">
+        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.CodeFixes" Version="5.0.0">
+        <PackageReference Include="Roslynator.CodeFixes" Version="5.0.1">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.0">
+        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="UAParser" Version="3.1.47" />
-        <PackageReference Include="ZXingBlazor" Version="1.1.6" />
+        <PackageReference Include="ZXingBlazor" Version="1.1.8" />
     </ItemGroup>
 
     <!-- Roslyn generators/analyzers -->
     <ItemGroup>
-        <PackageReference Include="ActualLab.Generators" PrivateAssets="all" Version="14.3.34" />
+        <PackageReference Include="ActualLab.Generators" PrivateAssets="all" Version="16.1.13" />
     </ItemGroup>
 
     <ItemGroup>

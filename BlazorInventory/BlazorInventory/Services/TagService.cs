@@ -1,5 +1,4 @@
 using ActualLab;
-using ActualLab.Collections;
 using ActualLab.CommandR;
 using ActualLab.Fusion;
 using ActualLab.Fusion.EntityFramework;
@@ -15,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BlazorInventory.Services;
 
+/// <inheritdoc />
 public class TagService(IServiceProvider serviceProvider) : DbServiceBase<ApplicationDbContext>(serviceProvider), ITagService
 {
     /// <inheritdoc />
@@ -22,7 +22,7 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
     public virtual async Task<ICollection<ItemTagView>> List(Guid itemId, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await dbContext.ItemTags.Where(l => l.ItemId == itemId).ProjectToType<ItemTagView>().ToListAsync(cancellationToken);
+        return await dbContext.ItemTags.Where(l => l.ItemId == itemId).ProjectToType<ItemTagView>().ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -30,7 +30,7 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
     public virtual async Task<int> Count(CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await dbContext.ItemTags.CountAsync(cancellationToken);
+        return await dbContext.ItemTags.CountAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -38,7 +38,7 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
     public virtual async Task<ICollection<ItemTagView>> List(CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await dbContext.ItemTags.ProjectToType<ItemTagView>().ToListAsync(cancellationToken);
+        return await dbContext.ItemTags.ProjectToType<ItemTagView>().ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -46,7 +46,7 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
     public virtual async Task<ItemTagView> Get(Guid id, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
-        return await dbContext.ItemTags.Where(i => i.ItemId == id).ProjectToType<ItemTagView>().SingleAsync(cancellationToken);
+        return await dbContext.ItemTags.Where(i => i.ItemId == id).ProjectToType<ItemTagView>().SingleAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -58,21 +58,9 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
         var context = CommandContext.GetCurrent();
         DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
 
-        if (Invalidation.IsActive)
-        {
-            var itemId = context.Operation.Items.Get<Guid>("itemId");
-
-            _ = Get(command.Obj.ItemId, CancellationToken.None);
-            _ = Get(itemId, CancellationToken.None);
-            _ = List(CancellationToken.None);
-            _ = Count(CancellationToken.None);
-
-            return null!;
-        }
-
         await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken);
 
-        var item = await dbContext.ItemTags.FindAsync(DbKey.Compose(command.Obj.ItemId, command.Obj.Tag), cancellationToken);
+        var item = await dbContext.ItemTags.FindAsync(DbKey.Compose(command.Obj.ItemId, command.Obj.Tag), cancellationToken).ConfigureAwait(false);
 
         if (item == null)
         {
@@ -83,9 +71,15 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
         item.ItemId = command.Obj.ItemId;
         item.Tag = command.Obj.Tag;
 
-        await dbContext.SaveChangesAsync(cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
-        context.Operation.Items.Set("itemId", command.Obj.ItemId);
+        Invalidation.Defer(() =>
+        {
+            _ = Get(command.Obj.ItemId, CancellationToken.None);
+            _ = List(CancellationToken.None);
+            _ = Count(CancellationToken.None);
+        });
+
         return item.Adapt<ItemTagView>();
     }
 
@@ -97,22 +91,22 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
         var context = CommandContext.GetCurrent();
         DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
 
-        if (Invalidation.IsActive)
-        {
-            _ = Get(command.Obj.ItemId, CancellationToken.None);
-            _ = List(CancellationToken.None);
-            _ = Count(CancellationToken.None);
-            return;
-        }
-
         await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken);
 
-        var item = await dbContext.ItemTags.FindAsync(DbKey.Compose(command.Obj.ItemId, command.Obj.Tag), cancellationToken);
+        var item = await dbContext.ItemTags.FindAsync(DbKey.Compose(command.Obj.ItemId, command.Obj.Tag), cancellationToken).ConfigureAwait(false);
 
         if (item == null)
             throw new InvalidOperationException("Could not find object to delete");
 
         dbContext.ItemTags.Remove(item);
-        await dbContext.SaveChangesAsync(cancellationToken);
+
+        Invalidation.Defer(() =>
+        {
+            _ = Get(command.Obj.ItemId, CancellationToken.None);
+            _ = List(CancellationToken.None);
+            _ = Count(CancellationToken.None);
+        });
+
+        await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
     }
 }

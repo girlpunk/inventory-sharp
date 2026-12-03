@@ -8,10 +8,9 @@ using ActualLab.Fusion.EntityFramework.Npgsql;
 using ActualLab.Fusion.Extensions;
 using ActualLab.Fusion.Server;
 //using ActualLab.Fusion.Server.Authentication;
-using ActualLab.Fusion.Authentication.Services;
 using ActualLab.Fusion.Authentication;
 using ActualLab.Fusion.Authentication.Endpoints;
-using ActualLab.Fusion.Server.Endpoints;
+using ActualLab.Serialization;
 // using ActualLab.Rpc;
 // using ActualLab.Rpc.Server;
 using BlazorInventory.Abstractions.Models;
@@ -80,14 +79,19 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
         options.KnownProxies.Add(IPAddress.Parse(proxy));
     }
 
-    foreach (var network in headerSettings.GetSection("networks").Get<string[]>() ?? [])
+    foreach (
+        var ipNetwork in (headerSettings.GetSection("networks").Get<string[]>() ?? [])
+        .Select(static network => network.Split('/'))
+        .Select(static parts => new { parts, address = IPAddress.Parse(parts[0]) })
+        .Select(static t => new
+        {
+            t.address,
+            prefixLength =
+                t.parts.Length > 1 ? int.Parse(t.parts[1], System.Globalization.CultureInfo.InvariantCulture) :
+                t.address.GetAddressBytes().Length == 16 ? 128 : 32
+        })
+        .Select(static t => new IPNetwork(t.address, t.prefixLength)))
     {
-        var parts = network.Split('/');
-        var address = IPAddress.Parse(parts[0]);
-        var prefixLength = parts.Length > 1
-            ? int.Parse(parts[1])
-            : address.GetAddressBytes().Length == 16 ? 128 : 32;
-        var ipNetwork = new IPNetwork(address, prefixLength);
         Console.WriteLine($"Adding known proxy network: {ipNetwork}");
         options.KnownIPNetworks.Add(ipNetwork);
     }
@@ -188,7 +192,8 @@ builder.Services.AddOpenTelemetry()
     })
     .WithMetrics(static (metrics) =>
     {
-        metrics.AddRuntimeInstrumentation()
+        metrics
+            //.AddRuntimeInstrumentation()
             .AddProcessInstrumentation()
             .AddAspNetCoreInstrumentation()
             // .AddHttpClientInstrumentation()
@@ -275,12 +280,14 @@ app.MapAdditionalIdentityEndpoints();
 // app.MapRpcWebSocketServer();
 app.MapFusionRenderModeEndpoints();
 
-await using var db = await app.Services.GetRequiredService<IDbContextFactory<ApplicationDbContext>>().CreateDbContextAsync();
-await db.Database.MigrateAsync();
+var db = await app.Services.GetRequiredService<IDbContextFactory<ApplicationDbContext>>().CreateDbContextAsync().ConfigureAwait(false);
 
-app.Run();
-return;
+await using (db.ConfigureAwait(false))
+{
+    await db.Database.MigrateAsync().ConfigureAwait(false);
 
+    await app.RunAsync().ConfigureAwait(false);
+}
 
 void ConfigureLogging()
 {
@@ -304,8 +311,10 @@ void ConfigureFusionServices()
 {
     const HostKind hostKind = HostKind.SingleServer;
 
+    NewtonsoftJsonSerialization.Register();
+
     // Fusion
-    var fusion = builder.Services.AddFusion(/*RpcServiceMode.Server, true*/);
+    var fusion = builder.Services.AddFusion( /*RpcServiceMode.Server, true*/);
     var fusionServer = fusion.AddWebServer();
 
     fusionServer.AddAuthEndpoints();
