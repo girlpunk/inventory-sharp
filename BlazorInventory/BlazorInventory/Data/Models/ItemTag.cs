@@ -22,4 +22,9 @@ public class ItemTag
     /// Item the tag is applied to
     /// </summary>
     public virtual Item Item { get; init; } = null!;
+
+    /// <summary>
+    /// When the tag was last updated
+    /// </summary>
+    public DateTimeOffset Updated { get; set; }
 }

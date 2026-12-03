@@ -70,6 +70,7 @@ public class TagService(IServiceProvider serviceProvider) : DbServiceBase<Applic
 
         item.ItemId = command.Obj.ItemId;
         item.Tag = command.Obj.Tag;
+        item.Updated = DateTimeOffset.UtcNow;
 
         await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 

@@ -111,7 +111,7 @@ plan builds on these.
   **Verify:** `dotnet build inventory-sharp.sln && dotnet test` locally; push and
   confirm CI is green.
 
-- [ ] **F-04 — `Updated` timestamp on all entity models**
+- [X] **F-04 — `Updated` timestamp on all entity models**
 
   **Deps:** F-01 (so created rows have real ids)
 

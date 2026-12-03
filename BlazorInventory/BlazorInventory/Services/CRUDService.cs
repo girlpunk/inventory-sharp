@@ -88,6 +88,8 @@ public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services)
                 throw new InvalidOperationException("Could not find object to update");
         }
 
+        item.Updated = DateTimeOffset.UtcNow;
+
         await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
         Invalidation.Defer(() =>

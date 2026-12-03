@@ -14,4 +14,9 @@ public abstract class BaseModel
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     [Key]
     public Guid Id { get; set; }
+
+    /// <summary>
+    /// When the object was last updated
+    /// </summary>
+    public DateTimeOffset Updated { get; set; }
 }

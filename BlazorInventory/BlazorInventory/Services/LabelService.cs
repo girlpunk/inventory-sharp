@@ -109,6 +109,7 @@ public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLa
             Scanned = DateTimeOffset.Now,
             Latitude = command.ScannerLatitude ?? scanner?.Latitude,
             Longitude = command.ScannerLongitude ?? scanner?.Longitude,
+            Updated = DateTimeOffset.UtcNow,
         };
 
         dbContext.LabelScans.Add(scanRecord);

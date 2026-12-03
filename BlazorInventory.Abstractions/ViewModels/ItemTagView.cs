@@ -14,4 +14,9 @@ public record ItemTagView
     /// Tag value
     /// </summary>
     public required string Tag { get; set; }
+
+    /// <summary>
+    /// When the object was last updated
+    /// </summary>
+    public DateTimeOffset Updated { get; set; }
 }
