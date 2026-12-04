@@ -51,7 +51,7 @@
 
     <ItemGroup>
         <PackageReference Include="AntDesign" Version="1.6.2" />
-        <PackageReference Include="ActualLab.Fusion" Version="16.1.13" />
+        <PackageReference Include="ActualLab.Fusion" Version="16.1.17" />
         <PackageReference Include="AsyncFixer" Version="2.1.0">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
