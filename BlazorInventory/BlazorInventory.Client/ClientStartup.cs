@@ -45,7 +45,11 @@ public static class ClientStartup
 
     public static void ConfigureSharedServices(IServiceCollection services, HostKind hostKind)
     {
-        NewtonsoftJsonSerialization.Register();
+        // ActualLab.Serialization.NewtonsoftJsonSerialization.Register();
+        // SerializerKind.NewtonsoftJson.Register(
+            // static () => NewtonsoftJsonSerializer.Default,
+            // static () => NewtonsoftJsonSerializer.DefaultTypeDecorating
+        // );
 
         // Other UI-related services
         var fusion = services.AddFusion();
@@ -71,11 +75,11 @@ public static class ClientStartup
             // ComputedState.DefaultOptions.FlowExecutionContext = true;
             // fusion.Rpc.AddWebSocketClient(remoteRpcHostUrl);
             // if (hostKind is HostKind.ApiServer or HostKind.SingleServer)
-                // {
-                // All server-originating RPC connections should go to the default backend server
-                // RpcPeerRef.Default = RpcPeerRef.GetDefaultPeerRef(true);
-                // And want to call the client via this server-side RPC client:
-                //fusion.Rpc.AddClient<ISimpleClientSideService>();
+            // {
+            // All server-originating RPC connections should go to the default backend server
+            // RpcPeerRef.Default = RpcPeerRef.GetDefaultPeerRef(true);
+            // And want to call the client via this server-side RPC client:
+            //fusion.Rpc.AddClient<ISimpleClientSideService>();
             // }
 
             // If we're here, hostKind is Client, ApiServer, or SingleServer
