@@ -3,17 +3,15 @@
 
 @inject SignInManager<ApplicationUser> SignInManager
 
-<Menu>
-    <MenuItem RouterLink="Account/Manage">Profile</MenuItem>
-    <MenuItem RouterLink="Account/Manage/Email">Email</MenuItem>
-    <MenuItem RouterLink="Account/Manage/ChangePassword">Password</MenuItem>
-    @if (_hasExternalLogins)
-    {
-        <MenuItem RouterLink="Account/Manage/ExternalLogins">External logins</MenuItem>
-    }
-    <MenuItem RouterLink="Account/Manage/TwoFactorAuthentication">Two-factor authentication</MenuItem>
-    <MenuItem RouterLink="Account/Manage/PersonalData">Personal data</MenuItem>
-</Menu>
+<BitNavBar Items="@(new List<BitNavBarItem>
+                  {
+                      new() { Text = "Profile", Url = "Account/Manage", Match=BitNavMatch.Exact},
+                      new() { Text = "Email", Url = "Account/Manage/Email"},
+                      new() { Text = "Password", Url = "Account/Manage/ChangePassword"},
+                      new() { Text = "External Logins", Url = "Account/Manage/ExternalLogins", IsDisabled=!_hasExternalLogins},
+                      new() { Text = "Two-Factor Authentication", Url = "Account/Manage/TwoFactorAuthentication"},
+                      new() { Text = "Personal Data", Url = "Account/Manage/PersonalData"},
+                  })" />
 
 @code {
     private bool _hasExternalLogins;

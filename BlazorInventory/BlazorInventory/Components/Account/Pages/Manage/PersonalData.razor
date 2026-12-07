@@ -7,21 +7,21 @@
 <StatusMessage />
 <h3>Personal Data</h3>
 
-<Row>
-    <GridCol Md="6">
+<BitGrid>
+    <BitGridItem Md="6">
         <p>Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
         <p>
             <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
         </p>
         <form action="Account/Manage/DownloadPersonalData" method="post">
             <AntiforgeryToken/>
-            <Button Type="@ButtonType.Primary">Download</Button>
+            <BitButton ButtonType="BitButtonType.Submit">Download</BitButton>
         </form>
         <p>
             <a Path="Account/Manage/DeletePersonalData" class="btn btn-danger">Delete</a>
         </p>
-    </GridCol>
-</Row>
+    </BitGridItem>
+</BitGrid>
 
 @code {
     [CascadingParameter]

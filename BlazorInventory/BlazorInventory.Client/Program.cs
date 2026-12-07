@@ -20,4 +20,4 @@ var serviceStart = host.Services.HostedServices().Start();
 
 var hostStart = host.RunAsync();
 
-await Task.WhenAll(serviceStart, hostStart);
+await Task.WhenAll(serviceStart, hostStart).ConfigureAwait(false);

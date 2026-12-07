@@ -9,7 +9,7 @@ public sealed record ForeignServerView : BaseViewModel
     /// <summary>
     /// Namespace found in QR style labels
     /// </summary>
-    public required string Namespace { get; set; }
+    public string Namespace { get; set; }
 
     /// <summary>
     /// API Endpoint to contact the server to send/retrieve item details

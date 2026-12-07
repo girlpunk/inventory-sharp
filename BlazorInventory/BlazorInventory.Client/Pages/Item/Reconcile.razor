@@ -6,15 +6,15 @@
 
 <h3>Reconciliation</h3>
 
-<Flex Orientation="Orientation.Horizontal">
-    <Flex>
-        <Card Style="width: 300px;">
-            <Text TextStyle="TextStyle.Overline">Outstanding Items</Text>
-            <Text TextStyle="TextStyle.H4">@OutstandingItems.Count</Text>
-        </Card>
+<BitGrid Orientation="Orientation.Horizontal">
+    <BitGridItem>
+        <BitCard Style="width: 300px;">
+            <BitText Typography="BitTypography.Overline">Outstanding Items</BitText>
+            <BitText Typography="BitTypography.H4">@OutstandingItems.Count</BitText>
+        </BitCard>
 
-        <GridRow Style="max-height: 500px;">
-            <GridCol Span="12">
+        <BitGrid Style="max-height: 500px;">
+            <BitGridItem Xs="12">
                 Remaining:
                 <ul>
                 @foreach (var item in OutstandingItems)
@@ -22,8 +22,8 @@
                     <li>@item.Name</li>
                 }
                 </ul>
-            </GridCol>
-            <GridCol Span="12">
+            </BitGridItem>
+            <BitGridItem Xs="12">
                 Completed:
                 <ul>
                     @foreach (var item in CompletedItems)
@@ -31,13 +31,13 @@
                         <li>@item.Name</li>
                     }
                 </ul>
-            </GridCol>
-        </GridRow>
-    </Flex>
-    <Flex>
-        <Card Style="width: 300px;">
-            <Text TextStyle="TextStyle.Overline">Completed Items</Text>
-            <Text TextStyle="TextStyle.H4">@CompletedItems.Count</Text>
-        </Card>
-    </Flex>
-</Flex>
+            </BitGridItem>
+        </BitGrid>
+    </BitGridItem>
+    <BitGridItem>
+        <BitCard Style="width: 300px;">
+            <BitText Typography="BitTypography.Overline">Completed Items</BitText>
+            <BitText Typography="BitTypography.H4">@CompletedItems.Count</BitText>
+        </BitCard>
+    </BitGridItem>
+</BitGrid>

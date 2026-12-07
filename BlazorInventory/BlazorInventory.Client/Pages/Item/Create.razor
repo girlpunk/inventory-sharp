@@ -9,48 +9,38 @@
 
 <h3>Create</h3>
 
-<Form Model="@Model" OnFinish="@Submit" TModel="CreateModel" LabelColSpan="8" WrapperColSpan="16">
+<EditForm Model="@Model" OnValidSubmit="@Submit">
     <ValidationSummary/>
 
     <div class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
         <h2>Item details</h2>
 
-        <FormItem Label="Name" Required>
-            <Input @bind-Value="Model.Name" MaxLength="120" Placeholder="Name" required/>
-        </FormItem>
-
-        <FormItem Label="Description">
-            <TextArea @bind-Value="Model.Description" MaxLength="1024" name="Description" ShowCount></TextArea>
-        </FormItem>
-
-        <FormItem Label="Parent">
-            @* <AutoComplete @bind-Value="Model.ParentId" DisplayName="Parent" /> *@
-            @* <Input @bind-Value="Model.ParentId" /> *@
-        </FormItem>
+        <BitTextField Label="Name" Required="@true" MaxLength="120" Placeholder="Name" @bind-Value="Model.Name"/>
+        <BitTextField Label="Description" Multiline="@true" ShowCount="@true" MaxLength="1024" @bind-Value="Model.Description"/>
+        <BitDropdown Label="Parent" @bind-Value="Model.ParentId" TValue="Guid?" TItem="ItemView" />
     </div>
 
     <div class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
         <h2>Label Details</h2>
 
-        <FormItem Label="Identifier">
-            <Input @bind-Value="Model.Identifier" MaxLength="256" Placeholder="Identifier"/>
-        </FormItem>
+        <BitTextField Label="Identifier" @bind-Value="Model.Identifier" MaxLength="256" Placeholder="Identifier"/>
+        <BitDropdown
+            Label="Label Type"
+            @bind-Value="Model.LabelType"
+            Items="LabelTypeView.GetLabelTypes()"
+            Chips="@true"
+            ShowSearchBox="@true"
+            HideSelectedItems="@true"
+            />
 
-        <FormItem Label="Label Type">
-            <EnumSelect TEnum="LabelType?" @bind-Value="Model.LabelType" Mode="SelectMode.Default" EnableSearch="true" HideSelected="true" />
-        </FormItem>
-
-        <FormItem Label="Foreign Server">
-            <Input Value="@Model.ForeignServerId.ToString()"/>
-            @* <Autocomplete @bind-Value="Model.ForeignServerId" DisplayName="Foreign Server" /> *@
-            @if (Model.ForeignServerId == null &&
-                 (Model.Identifier.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
-                  Model.Identifier.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
-            {
-                <Button @onclick="ConvertNamespace">Convert to Foreign Server</Button>
-            }
-        </FormItem>
+        <BitDropdown Label="Foreign Server" @bind-Value="Model.ForeignServerId" TValue="Guid?" TItem="ForeignServerView"/>
+        @if (Model.ForeignServerId == null &&
+             (Model.Identifier.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+              Model.Identifier.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
+        {
+            <BitButton OnClick="@ConvertNamespace">Convert to Foreign Server</BitButton>
+        }
     </div>
 
-    <Button Type="@ButtonType.Primary" HtmlType="submit">Create</Button>
-</Form>
+    <BitButton Color="BitColor.Primary" ButtonType="BitButtonType.Submit">Create</BitButton>
+</EditForm>

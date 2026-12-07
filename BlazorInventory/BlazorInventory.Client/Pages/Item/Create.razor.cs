@@ -114,7 +114,7 @@ public sealed partial class Create
                 {
                     Identifier = Model.Identifier,
                     LabelType = Model.LabelType.Value,
-                    ItemId = item.Id.Value,
+                    ItemId = item.Id!.Value,
                     ForeignServerId = Model.ForeignServerId,
                     Created = DateTimeOffset.Now,
                 }

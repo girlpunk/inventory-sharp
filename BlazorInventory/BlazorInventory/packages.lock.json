@@ -407,12 +407,17 @@
           "Newtonsoft.Json": "13.0.4"
         }
       },
-      "AntDesign": {
+      "Bit.BlazorUI": {
         "type": "Transitive",
-        "resolved": "1.6.2",
-        "contentHash": "+xOKfi28sW/HIqJGWevRrI3wMeHCkcPf+kImg1plR2oQ9fypoVylWpwinMdscRI81ZVv1Lb5i4UvinTD0tjDTQ==",
+        "resolved": "11.0.0",
+        "contentHash": "R74baNlTl1fUA6VRSw7T8nsAseqLvui9i5HVlV8tgEDw2AGC0TsBglwk8HtUGfrvU2BqC2GLH+nvy0qWnC8XbQ=="
+      },
+      "Bit.BlazorUI.Extras": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "dS11vTGLE8Y/ny6fuFvu1oIreGZNeyAk7nXG6n4kCc65TAATuHNHDPj8z+rG/DGxZxSRXK4zDocfOYG7xOlw6A==",
         "dependencies": {
-          "OneOf": "3.0.271"
+          "Bit.BlazorUI": "11.0.0"
         }
       },
       "Duende.IdentityModel": {
@@ -720,11 +725,6 @@
         "type": "Transitive",
         "resolved": "1.21.17",
         "contentHash": "K2ywYpoPEvU3+Ooq6wxz+FJOkmbDeoE41q/sJZWv9tI7qbTmH2A5R0E4hWzruvl/9pnUhqwbu1mxT06C45D0ZQ=="
-      },
-      "OneOf": {
-        "type": "Transitive",
-        "resolved": "3.0.271",
-        "contentHash": "pqpqeK8xQGggExhr4tesVgJkjdn+9HQAO0QgrYV2hFjE3y90okzk1kQMntMiUOGfV7FrCUfKPaVvPBD4IANqKg=="
       },
       "OpenTelemetry": {
         "type": "Transitive",
@@ -1437,6 +1437,7 @@
         "type": "Project",
         "dependencies": {
           "ActualLab.Fusion": "[16.1.13, )",
+          "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",
           "Meziantou.Analyzer.Annotations": "[1.8.0, )"
         }
@@ -1448,7 +1449,8 @@
           "ActualLab.Fusion.Blazor": "[16.1.13, )",
           "ActualLab.Fusion.Blazor.Authentication": "[16.1.13, )",
           "ActualLab.Fusion.Ext.Contracts": "[16.1.13, )",
-          "AntDesign": "[1.6.2, )",
+          "Bit.BlazorUI": "[11.0.0, )",
+          "Bit.BlazorUI.Extras": "[11.0.0, )",
           "BlazorInventory.Abstractions": "[1.0.0, )",
           "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",

@@ -16,7 +16,7 @@ public partial class Index
     /// <summary>
     /// Counts for each type of item
     /// </summary>
-    public class Counts
+    public sealed class Counts
     {
         /// <summary>
         /// Number of Items

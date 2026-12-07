@@ -9,13 +9,14 @@
 {
     @foreach (var label in State.Value)
     {
-        <Descriptions Bordered Size="DescriptionsSize.Middle" Column="1">
-            <DescriptionsItem Title="Created">@label.Created.Humanize()</DescriptionsItem>
-            <DescriptionsItem Title="Foreign Server ID"><pre>@label.ForeignServerId</pre></DescriptionsItem>
-            <DescriptionsItem Title="Identifier"><pre>@label.Identifier</pre></DescriptionsItem>
-            <DescriptionsItem Title="Item ID"><pre>@label.ItemId</pre></DescriptionsItem>
-            <DescriptionsItem Title="Label Type"><Tag>@label.LabelType</Tag></DescriptionsItem>
-        </Descriptions>
+        <BitDescriptionList Bordered Size="DescriptionsSize.Middle" Column="1"
+                            Items="@(new List<BitDescriptionList.Item> {
+                                       new("Created", label.Created.Humanize()),
+                                       new("Foreign Server ID", label.ForeignServerId.ToString()),
+                                       new("Identifier", label.Identifier),
+                                       new("Item ID", label.ItemId.ToString()),
+                                       new("Label Type", label.LabelType.Humanize()),
+                                   })"/>
     }
 }
 else

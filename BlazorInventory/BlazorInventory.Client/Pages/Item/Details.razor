@@ -17,44 +17,52 @@
     Logger.LogDebug("State is {ComputedState}", State);
     Logger.LogDebug("Value is {StateValue}", State.Value);
 
-    <Card>
-        <Descriptions Bordered Title="Item Details" Size="DescriptionsSize.Middle">
-            <DescriptionsItem Title="Name">@State.Value.Name</DescriptionsItem>
-            <DescriptionsItem Title="Description">@State.Value.Description</DescriptionsItem>
-            <DescriptionsItem Title="Created">@State.Value.Created.Humanize()</DescriptionsItem>
-            <DescriptionsItem Title="Parent"><pre>@State.Value.ParentId</pre></DescriptionsItem>
-            <DescriptionsItem Title="Tags"><TagsWidget ItemId="@Id"/></DescriptionsItem>
-        </Descriptions>
+    <BitCard>
+        <BitDescriptionList
+            Bordered
+            Title="Item Details"
+            Size="DescriptionsSize.Middle"
+            Items="@(new List<BitDescriptionList.Item> {
+                       new("Name", State.Value.Name),
+                       new("Description", State.Value.Description),
+                       new("Parent", State.Value.ParentId.ToString()),
+                       new("Created", State.Value.Created.Humanize()),
+                       new("Labels", null) {Template = TagsWidget},
+                   })">
+        </BitDescriptionList>
 
-        <Popconfirm Title="Are you sure delete this task?"
-                    OnConfirm="@Delete"
-                    CancelButtonProps="null">
-            <Button Danger>Delete</Button>
-        </Popconfirm>
-    </Card>
+        <BitPopConfirm Title="Are you sure delete this task?"
+                       OnConfirm="@Delete">
+            <BitButton Color="BitColor.Error">Delete</BitButton>
+        </BitPopConfirm>
+    </BitCard>
 
-    <Card>
-        <GridRow>
-            <GridCol Lg="8">
-                <Card>
+    <BitCard>
+        <BitGrid>
+            <BitGridItem Lg="8">
+                <BitCard>
                     <LabelsWidget ItemId="@Id"/>
-                </Card>
-            </GridCol>
-            <GridCol Lg="8">
-                <Card>
+                </BitCard>
+            </BitGridItem>
+            <BitGridItem Lg="8">
+                <BitCard>
                     <ImagesWidget ItemId="@Id"/>
-                </Card>
-            </GridCol>
-            <GridCol Lg="8">
-                <Card>
+                </BitCard>
+            </BitGridItem>
+            <BitGrid Lg="8">
+                <BitCard>
                     <ScansWidget ItemId="@Id"/>
-                </Card>
-            </GridCol>
-        </GridRow>
-    </Card>
+                </BitCard>
+            </BitGrid>
+        </BitGrid>
+    </BitCard>
 }
 else
 {
     <span>State is null</span>
     <span>Waiting for State...</span>
+}
+
+@code {
+    private RenderFragment TagsWidget => @<TagsWidget ItemId="@Id"/>;
 }

@@ -1,0 +1,6 @@
+.bit-desc__item { display: flex; gap: .5rem; padding: .75rem 1rem; }
+.bit-desc__label { color: var(--bit-color-text-secondary); }
+/* bordered variant */
+.bit-desc--bordered .bit-desc__item { border: 1px solid var(--bit-color-border); margin: -1px 0 0 -1px; }
+/* vertical variant */
+.bit-desc--vertical .bit-desc__item { flex-direction: column; gap: .25rem; }

@@ -14,20 +14,15 @@
 <h3>Profile</h3>
 <StatusMessage />
 
-<Form Model="Input" Name="profile" OnFinish="@OnValidSubmitAsync">
+<EditForm Model="Input" Name="profile" OnValidSubmit="@OnValidSubmitAsync">
     <DataAnnotationsValidator />
     <ValidationSummary class="text-danger" role="alert" />
 
-    <FormItem Text="Username">
-        <Input @bind-Value="_username" name="username" Disabled/>
-    </FormItem>
+    <BitTextField Label="Username" Disabled @bind-Value="_username"/>
+    <BitTextField Label="Phone number" Placeholder="Enter your phone number" AutoComplete="phone" @bind-Value="Input.PhoneNumber"></BitTextField>
 
-    <FormItem Text="Phone number">
-        <Input @bind-Value="@Input.PhoneNumber" AutoComplete="@true" Placeholder="Enter your phone number"/>
-    </FormItem>
-
-    <Button Size="ButtonSize.Large" Type="@ButtonType.Primary">Save</Button>
-</Form>
+    <BitButton ButtonType="BitButtonType.Submit">Save</BitButton>
+</EditForm>
 
 @code {
     private ApplicationUser _user = default!;

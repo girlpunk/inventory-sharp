@@ -1,4 +1,4 @@
-﻿@page "/Account/Manage/ExternalLogins"
+﻿z@page "/Account/Manage/ExternalLogins"
 
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Identity
@@ -17,7 +17,7 @@
 {
     <h3>Registered Logins</h3>
     <table>
-        <tableBody>
+        <body>
             @foreach (var login in _currentLogins)
             {
                 <tr>
@@ -30,9 +30,9 @@
                                 <div>
                                     <input type="hidden" name="@nameof(LoginProvider)" value="@login.LoginProvider" />
                                     <input type="hidden" name="@nameof(ProviderKey)" value="@login.ProviderKey" />
-                                    <Tooltip Title="@($"Remove this {login.ProviderDisplayName} login from your account")">
-                                        <Button Type="@ButtonType.Primary" >Remove</Button>
-                                    </Tooltip>
+                                    <BitTooltip Text="@($"Remove this {login.ProviderDisplayName} login from your account")">
+                                        <BitButton ButtonType="BitButtonType.Submit" Color="BitColor.Warning" >Remove</BitButton>
+                                    </BitTooltip>
                                 </div>
                             </form>
                         }
@@ -43,7 +43,7 @@
                     </td>
                 </tr>
             }
-        </tableBody>
+        </body>
     </table>
 }
 @if (_otherLogins?.Count > 0)
@@ -56,11 +56,11 @@
             <p>
                 @foreach (var provider in _otherLogins)
                 {
-                    <Tooltip Title="@($"Log in using your {provider.DisplayName} account")">
-                        <Button Type="@ButtonType.Primary" value="@provider.Name">
+                    <BitTooltip Text="@($"Log in using your {provider.DisplayName} account")">
+                        <BitButton Color="BitColor.Success" Type="@BitButtonType.Submit" value="@provider.Name">
                             @provider.DisplayName
-                        </Button>
-                    </Tooltip>
+                        </BitButton>
+                    </BitTooltip>
                 }
             </p>
         </div>

@@ -1,0 +1,18 @@
+<BitGrid Columns="1" ColumnsSm="2" ColumnsMd="@Column" Spacing="0" Class="bit-desc">
+    @foreach (var item in Items)
+    {
+        <BitGridItem ColumnSpan="@(item.Span ?? 1)" Class="bit-desc__item">
+            <span class="bit-desc__label">@item.Label</span>
+            <span class="bit-desc__value">@(item.Value)</span>
+            @if (item.Template is not null) { @item.Template }
+        </BitGridItem>
+    }
+</BitGrid>
+
+@code {
+    [Parameter] public int Column { get; set; } = 3;
+    [Parameter][EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
+
+    public sealed record Item(string? Label = null, string? Value = null,
+        int? Span = null, RenderFragment? Template = null);
+}

@@ -1,5 +1,7 @@
 @if (Exception is not null) {
-    <Alert Type="AlertType.Warning" Description="@Title" @Message="@Exception.Message"/>
+    <BitMessage Color="BitColor.Warning" Title="@Title">
+        @Exception.Message
+    </BitMessage>
 }
 
 @code {

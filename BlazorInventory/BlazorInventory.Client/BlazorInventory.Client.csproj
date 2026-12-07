@@ -50,12 +50,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AntDesign" Version="1.6.2" />
         <PackageReference Include="ActualLab.Fusion" Version="16.1.13" />
         <PackageReference Include="AsyncFixer" Version="2.1.0">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
+        <PackageReference Include="Bit.BlazorUI" Version="11.0.0" />
+        <PackageReference Include="Bit.BlazorUI.Extras" Version="11.0.0" />
         <PackageReference Include="Humanizer.Core" Version="3.0.10" />
         <PackageReference Include="IDisposableAnalyzers" Version="4.0.8">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -118,5 +119,11 @@
       <AdditionalFiles Include="Widgets\MapBox.razor" />
       <AdditionalFiles Include="Widgets\ScansWidget.razor" />
       <AdditionalFiles Include="Widgets\TagsWidget.razor" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="ActualLab.Serialization.NewtonsoftJson">
+        <HintPath>..\..\..\..\.nuget\packages\actuallab.serialization.newtonsoftjson\16.1.13\lib\net11.0\ActualLab.Serialization.NewtonsoftJson.dll</HintPath>
+      </Reference>
     </ItemGroup>
 </Project>

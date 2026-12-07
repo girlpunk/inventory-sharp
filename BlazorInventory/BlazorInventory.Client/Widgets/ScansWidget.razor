@@ -9,13 +9,17 @@
 {
     @foreach (var scan in State.Value)
     {
-        <Descriptions Bordered Size="DescriptionsSize.Middle" Column="1">
-            <DescriptionsItem Title="Label ID"><pre>@scan.LabelId</pre></DescriptionsItem>
-            <DescriptionsItem Title="Location"><pre>@scan.Latitude</pre><br/><pre>@scan.Longitude</pre></DescriptionsItem>
-            <DescriptionsItem Title="Scanned">@scan.Scanned.Humanize()</DescriptionsItem>
-            <DescriptionsItem Title="Scanner"><pre>@scan.ScannerId</pre></DescriptionsItem>
-            <DescriptionsItem Title="Scan Type"><Tag>@scan.ScanType</Tag></DescriptionsItem>
-        </Descriptions>
+        <BitDescriptionList
+            Bordered
+            Size="DescriptionsSize.Middle"
+            Column="1"
+            Items="@(new List<BitDescriptionList.Item> {
+                       new("Label ID", scan.LabelId.ToString()),
+                       new("Location", $"<pre>{scan.Latitude}</pre><br/><pre>{scan.Longitude}</pre>"),
+                       new("Scanned", scan.Scanned.Humanize()),
+                       new("Scanner", scan.ScannerId.ToString()),
+                       new("Scan Type", scan.ScanType.Humanize()),
+                   })"/>
     }
 }
 else

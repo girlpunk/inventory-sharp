@@ -11,12 +11,12 @@
         <p>
             @foreach (var provider in _externalLogins)
             {
-                <Tooltip Title="@($"Log in using your {provider.DisplayName} account")">
+                <BitTooltip Text="@($"Log in using your {provider.DisplayName} account")">
                     <button
                         name="provider"
                         type="submit"
                         value="@provider.Name">@provider.DisplayName</button>
-                </Tooltip>
+                </BitTooltip>
             }
         </p>
     </div>

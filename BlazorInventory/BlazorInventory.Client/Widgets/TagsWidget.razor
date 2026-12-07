@@ -9,11 +9,11 @@
     {
         @foreach (var tag in State.Value)
         {
-            <Tag>
-                <Tooltip Title="@tag.Updated.Humanize()">
+            <BitTag>
+                <BitTooltip Text="@tag.Updated.Humanize()">
                     @tag.Tag
-                </Tooltip>
-            </Tag>
+                </BitTooltip>
+            </BitTag>
         }
     }
     else

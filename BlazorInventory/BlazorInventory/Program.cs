@@ -10,7 +10,6 @@ using ActualLab.Fusion.Server;
 //using ActualLab.Fusion.Server.Authentication;
 using ActualLab.Fusion.Authentication;
 using ActualLab.Fusion.Authentication.Endpoints;
-using ActualLab.Serialization;
 // using ActualLab.Rpc;
 // using ActualLab.Rpc.Server;
 using BlazorInventory.Abstractions.Models;
@@ -234,7 +233,6 @@ StaticWebAssetsLoader.UseStaticWebAssets(app.Environment, app.Configuration);
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
-    app.UseWebAssemblyDebugging();
     app.UseMigrationsEndPoint();
 
     IdentityModelEventSource.ShowPII = true;
@@ -310,8 +308,6 @@ void ConfigureLogging()
 void ConfigureFusionServices()
 {
     const HostKind hostKind = HostKind.SingleServer;
-
-    NewtonsoftJsonSerialization.Register();
 
     // Fusion
     var fusion = builder.Services.AddFusion( /*RpcServiceMode.Server, true*/);

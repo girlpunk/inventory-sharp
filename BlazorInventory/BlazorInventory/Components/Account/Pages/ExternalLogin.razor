@@ -18,29 +18,18 @@
 <h2>Associate your @ProviderDisplayName account.</h2>
 <hr />
 
-<Alert Message="@($"You've successfully authenticated with {ProviderDisplayName}.")" Type="AlertType.Info">
+<BitMessage Color="BitColor.Info" Title="@($"You've successfully authenticated with {ProviderDisplayName}.")">
     Please enter an email address for this site below and click the Register button to finish logging in.
-</Alert>
+</BitMessage>
 
-<form @formname="external-login" @onsubmit="OnValidSubmitAsync" method="post">
+<EditForm Model="@Input" @formname="external-login" OnValidSubmit="@OnValidSubmitAsync" method="post">
     <AntiforgeryToken />
 
-    <div class="ant-form-item">
-        <label class="ant-form-item-label" for="register-email">Username</label>
-        <div class="ant-form-item-control">
-            <Input @bind-Value="Input.Username" name="Username" Id="register-username" Placeholder="Please enter your username." aria-required="true"/>
-        </div>
-    </div>
+    <BitTextField @bind-Value="Input.Username" Label="Username" Placeholder="Please enter your username" Required />
+    <BitTextField @bind-Value="Input.Email" Label="Email" Placeholder="Please enter your email" />
 
-    <div class="ant-form-item">
-        <label class="ant-form-item-label" for="register-email">Email</label>
-        <div class="ant-form-item-control">
-            <Input @bind-Value="Input.Email" name="Email" Id="register-email" AutoCompleteType="AutoCompleteType.Email" Placeholder="Please enter your email."/>
-        </div>
-    </div>
-
-    <button type="submit" class="ant-btn ant-btn-lg ant-btn-primary">Register</button>
-</form>
+    <BitButton ButtonType="BitButtonType.Submit" Color="BitColor.Primary">Register</BitButton>
+</EditForm>
 
 @code {
     internal const string LoginCallbackAction = "LoginCallback";
@@ -49,10 +38,10 @@
     private ExternalLoginInfo? _externalLoginInfo;
 
     [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
+    private HttpContext HttpContext { get; set; } = null!;
 
     [SupplyParameterFromForm]
-    private InputModel? Input { get; set; }
+    private InputModel Input { get; set; } = new();
 
     [SupplyParameterFromQuery]
     private string? RemoteError { get; set; }
@@ -132,7 +121,7 @@
                 if (existing is not null)
                 {
                     var logins = await UserManager.GetLoginsAsync(existing);
-                    if (!logins.Any(l => l.LoginProvider == _externalLoginInfo.LoginProvider))
+                    if (logins.All(l => l.LoginProvider != _externalLoginInfo.LoginProvider))
                     {
                         await UserManager.AddLoginAsync(existing, _externalLoginInfo);
                     }
@@ -145,8 +134,8 @@
         }
 
         // If the user does not have an account, then ask the user to create an account.
-        Input?.Email = _externalLoginInfo.Principal.FindFirstValue(ClaimTypes.Email) ?? "";
-        Input?.Username = _externalLoginInfo.Principal.FindFirstValue("preferred_username") ?? "";
+        Input.Email = _externalLoginInfo.Principal.FindFirstValue(ClaimTypes.Email) ?? "";
+        Input.Username = _externalLoginInfo.Principal.FindFirstValue("preferred_username") ?? "";
 
         // See if we have all the details from the IDP
         await OnValidSubmitAsync();
@@ -160,7 +149,7 @@
         }
 
         var errors = new List<ValidationResult>();
-        Validator.TryValidateObject(Input, new ValidationContext(Input), errors, true);
+        await Validator.TryValidateObjectAsync(Input, new ValidationContext(Input), errors, true);
         if (errors.Count > 0)
         {
             _message = $"Error: {string.Join(", ", errors.Select(static error => error.ErrorMessage))}";

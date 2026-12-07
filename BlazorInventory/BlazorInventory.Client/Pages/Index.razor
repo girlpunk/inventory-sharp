@@ -8,32 +8,38 @@
 @inject IScanService ScanService
 
 @if (State.Error != null) {
-  <Alert Type="AlertType.Warning">Update error: @State.Error.Message</Alert>
+  <BitMessage Color="BitColor.Warning">Update error: @State.Error.Message</BitMessage>
 }
 
-<GridRow Gutter="16">
-    <GridCol Span="6">
-        <Statistic Title="Total Items" Value="@State.ValueOrDefault?.Items.ToMetric()" />
-    </GridCol>
-    <GridCol Span="6">
-        <Statistic Title="Total Labels" Value="@State.ValueOrDefault?.Labels.ToMetric()" />
-    </GridCol>
-    <GridCol Span="6">
-        <Statistic Title="Total Scans" Value="@State.ValueOrDefault?.Scans.ToMetric()" />
-    </GridCol>
-</GridRow>
+<BitGrid Spacing="16">
+    <BitGridItem Md="6">
+        <BitCard Title="Total Items">
+            @State.ValueOrDefault?.Items.ToMetric()
+        </BitCard>
+    </BitGridItem>
+    <BitGridItem Md="6">
+        <BitCard Title="Total Labels">
+        @State.ValueOrDefault?.Labels.ToMetric()
+        </BitCard>
+    </BitGridItem>
+    <BitGridItem Md="6">
+        <BitCard Title="Total Scans">
+            @State.ValueOrDefault?.Scans.ToMetric()
+        </BitCard>
+    </BitGridItem>
+</BitGrid>
 
-<GridRow Gutter="16" Style="margin-top: 24px;">
-    <GridCol Xs="24" Sm="24" Md="12" Lg="12" Xl="12">
-        <Button Block>Look Up Item</Button>
-    </GridCol>
-    <GridCol Xs="24" Sm="24" Md="12" Lg="12" Xl="12">
-        <Button Block>Move Item</Button>
-    </GridCol>
-    <GridCol Xs="24" Sm="24" Md="12" Lg="12" Xl="12" Style="margin-top: 16px;">
-        <Button Block>Reconcile Location</Button>
-    </GridCol>
-    <GridCol Xs="24" Sm="24" Md="12" Lg="12" Xl="12" Style="margin-top: 16px;">
-        <Button Block>Print Labels</Button>
-    </GridCol>
-</GridRow>
+<BitGrid Spacing="16" Style="margin-top: 24px;">
+    <BitGridItem Xs="24" Sm="24" Md="12" Lg="12" Xl="12">
+        <BitButton>Look Up Item</BitButton>
+    </BitGridItem>
+    <BitGridItem Xs="24" Sm="24" Md="12" Lg="12" Xl="12">
+        <BitButton>Move Item</BitButton>
+    </BitGridItem>
+    <BitGridItem Xs="24" Sm="24" Md="12" Lg="12" Xl="12" Style="margin-top: 16px;">
+        <BitButton>Reconcile Location</BitButton>
+    </BitGridItem>
+    <BitGridItem Xs="24" Sm="24" Md="12" Lg="12" Xl="12" Style="margin-top: 16px;">
+        <BitButton>Print Labels</BitButton>
+    </BitGridItem>
+</BitGrid>

@@ -2,13 +2,12 @@ using System.Diagnostics.CodeAnalysis;
 using ActualLab.Fusion;
 using ActualLab.Fusion.Blazor;
 using ActualLab.Fusion.Blazor.Authentication;
-using ActualLab.Fusion.Client.Interception;
-using ActualLab.Fusion.Diagnostics;
 using ActualLab.Fusion.Extensions;
 using ActualLab.Fusion.UI;
 using ActualLab.OS;
 using ActualLab.Rpc;
-using AntDesign;
+using ActualLab.Serialization;
+using Bit.BlazorUI;
 using BlazorInventory.Abstractions.Models;
 using BlazorInventory.Abstractions.Service;
 using BlazorInventory.Client.Geolocation;
@@ -46,6 +45,8 @@ public static class ClientStartup
 
     public static void ConfigureSharedServices(IServiceCollection services, HostKind hostKind)
     {
+        NewtonsoftJsonSerialization.Register();
+
         // Other UI-related services
         var fusion = services.AddFusion();
         fusion.AddBlazor();
@@ -56,8 +57,8 @@ public static class ClientStartup
 
         services.AddScoped<IGeolocationService, GeolocationService>();
 
-        services.AddAntDesign();
-        LocaleProvider.DefaultLanguage = "en-GB";
+        services.AddBitBlazorUIServices();
+        services.AddBitBlazorUIExtrasServices(); // Bit.BlazorUI.Extras
 
         if (hostKind != HostKind.BackendServer)
         {

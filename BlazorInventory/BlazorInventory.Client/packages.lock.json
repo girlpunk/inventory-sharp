@@ -50,21 +50,29 @@
         "resolved": "16.1.13",
         "contentHash": "29Z75vFSHYqDePsVV4ZdnjYdNMFCZZPEXTT2gvZD/ZHGZvjv8Y41k2bJckHy8rl+0c7XPj7LD/tj8au4IIA5XQ=="
       },
-      "AntDesign": {
-        "type": "Direct",
-        "requested": "[1.6.2, )",
-        "resolved": "1.6.2",
-        "contentHash": "+xOKfi28sW/HIqJGWevRrI3wMeHCkcPf+kImg1plR2oQ9fypoVylWpwinMdscRI81ZVv1Lb5i4UvinTD0tjDTQ==",
-        "dependencies": {
-          "Microsoft.AspNetCore.Components.Web": "10.0.0",
-          "OneOf": "3.0.271"
-        }
-      },
       "AsyncFixer": {
         "type": "Direct",
         "requested": "[2.1.0, )",
         "resolved": "2.1.0",
         "contentHash": "OOHNlH7GF39qk0Pv4cIQWA99hUh3nujDgGE2nADPpw88lD7s2qwlxEhuJIBfstC8ng3B1yY6SQy2JW/tddlMAQ=="
+      },
+      "Bit.BlazorUI": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "R74baNlTl1fUA6VRSw7T8nsAseqLvui9i5HVlV8tgEDw2AGC0TsBglwk8HtUGfrvU2BqC2GLH+nvy0qWnC8XbQ==",
+        "dependencies": {
+          "Microsoft.AspNetCore.Components.Web": "11.0.0"
+        }
+      },
+      "Bit.BlazorUI.Extras": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "dS11vTGLE8Y/ny6fuFvu1oIreGZNeyAk7nXG6n4kCc65TAATuHNHDPj8z+rG/DGxZxSRXK4zDocfOYG7xOlw6A==",
+        "dependencies": {
+          "Bit.BlazorUI": "11.0.0"
+        }
       },
       "Humanizer.Core": {
         "type": "Direct",
@@ -466,11 +474,6 @@
         "resolved": "11.0.100",
         "contentHash": "7BbbX7EWxjEEU1Evc5hPF7aoncC/qq0avTgyUQN7fXXexWbfy4PgDFd35U90wdomwBGkn1zaYTW7kdwxiVdtnQ=="
       },
-      "OneOf": {
-        "type": "Transitive",
-        "resolved": "3.0.271",
-        "contentHash": "pqpqeK8xQGggExhr4tesVgJkjdn+9HQAO0QgrYV2hFjE3y90okzk1kQMntMiUOGfV7FrCUfKPaVvPBD4IANqKg=="
-      },
       "System.IO.Hashing": {
         "type": "Transitive",
         "resolved": "11.0.0",
@@ -490,6 +493,7 @@
         "type": "Project",
         "dependencies": {
           "ActualLab.Fusion": "[16.1.13, )",
+          "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",
           "Meziantou.Analyzer.Annotations": "[1.8.0, )"
         }

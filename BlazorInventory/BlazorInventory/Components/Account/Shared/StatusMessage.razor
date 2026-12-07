@@ -1,8 +1,8 @@
 ﻿@if (!string.IsNullOrEmpty(DisplayMessage))
 {
-    <Alert Type="@(DisplayMessage.StartsWith("Error", StringComparison.Ordinal) ? AlertType.Error : AlertType.Success)">
+    <BitMessage Color="@(DisplayMessage.StartsWith("Error", StringComparison.Ordinal) ? BitColor.Error : BitColor.Success)">
         @DisplayMessage
-    </Alert>
+    </BitMessage>
 }
 
 @code {

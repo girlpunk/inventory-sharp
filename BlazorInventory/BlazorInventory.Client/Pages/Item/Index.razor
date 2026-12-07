@@ -5,36 +5,29 @@
 @inject IItemService ItemService
 
 @if (State.Error != null) {
-    <Alert Type="AlertType.Warning" Message="@State.Error.Message" Banner />
+    <BitMessage Color="BitColor.Warning" Title="@State.Error.Message" />
 }
 
 @if (State.HasValue)
 {
-    <Table TItem="ItemView" DataSource="State.Value">
-        <TitleTemplate>
-            <Flex Justify="FlexJustify.End" Gap="@("10")">
-                <a href="/Item/Create"><Button Type="@ButtonType.Primary">New</Button></a>
-            </Flex>
-        </TitleTemplate>
-        <ColumnDefinitions Context="row">
-            @* <GenerateColumns Definitions="@(static (_,c) => { c.Filterable = true; c.Sortable = true; })" /> *@
+    <BitGrid Alignment="BitAlignment.End" Spacing="10">
+        <BitButton Href="/Item/Create" Color="BitColor.Primary">New</BitButton>
+    </BitGrid>
 
-            <PropertyColumn Title="Name" Property="static r => r.Name" Sortable/>
-            <PropertyColumn Title="Description" Property="static r => r.Description" Sortable/>
-
-            <ActionColumn Title="Action">
-                <a href="/Item/@row.Id" class="btn btn-ghost btn-xs">Details</a>
-            </ActionColumn>
-        </ColumnDefinitions>
+    <BitDataGrid TItem="ItemView" Items="State.Value" KeyField="static p => p.Id">
+        <Columns>
+            <BitDataGridColumn Title="Name" Property="static r => r.Name" Sortable/>
+            <BitDataGridColumn Title="Description" Property="static r => r.Description" Sortable/>
+            <BitDataGridColumn>
+                <Template>
+                    <BitButton href="@($"/Item/{context.Id}")" class="btn btn-ghost btn-xs">Details</BitButton>
+                </Template>
+            </BitDataGridColumn>
+        </Columns>
         <EmptyTemplate>
-            <Empty>
-                <DescriptionTemplate>
-                    <span>No items found</span>
-                </DescriptionTemplate>
-                <ChildContent>
-                    <a href="/Item/Create"><Button Type="@ButtonType.Primary">New</Button></a>
-                </ChildContent>
-            </Empty>
+            <BitEmptyState Title="No items found">
+                <BitButton href="/Item/Create" Color="BitColor.Primary">New</BitButton>
+            </BitEmptyState>
         </EmptyTemplate>
-    </Table>
+    </BitDataGrid>
 }

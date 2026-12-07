@@ -1,0 +1,18 @@
+.modal-header {
+    gap: 0.5rem;
+    display: flex;
+    font-size: 24px;
+    font-weight: 600;
+    align-items: center;
+    padding: 12px 12px 14px 24px;
+}
+
+.modal-header-text {
+    flex-grow: 1;
+}
+
+.modal-body {
+    max-width: 960px;
+    line-height: 20px;
+    padding: 0 24px 24px;
+}
