@@ -78,7 +78,7 @@
         <PackageReference Include="Microsoft.DotNet.HotReload.WebAssembly.Browser" Version="10.0.204" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
-        <PackageReference Include="ActualLab.Fusion.Blazor" Version="16.1.13" />
+        <PackageReference Include="ActualLab.Fusion.Blazor" Version="16.2.58" />
         <PackageReference Include="ActualLab.Fusion.Blazor.Authentication" Version="16.1.13" />
         <PackageReference Include="ActualLab.Fusion.Ext.Contracts" Version="16.1.13" />
         <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100">
