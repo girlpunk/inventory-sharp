@@ -4,11 +4,11 @@
     "net11.0": {
       "ActualLab.Fusion": {
         "type": "Direct",
-        "requested": "[16.1.13, )",
-        "resolved": "16.1.13",
-        "contentHash": "4h0CIIYcrKSum8uUoHmIEt5BqAlsdKbE6NlLhyc0CEaq+IALHbaB7fBG96Rgh2Plcm6ZX0p1yk35KXljSOltrA==",
+        "requested": "[16.2.58, )",
+        "resolved": "16.2.58",
+        "contentHash": "QkaUAkl0wJOY6CcEHV5lUYSV1mOhk7kUKzTdGXRUxegFyN+BCX34+r1WoZMpEvBSPQKxLomLxRT/0ttlQ+AxIQ==",
         "dependencies": {
-          "ActualLab.CommandR": "16.1.13"
+          "ActualLab.CommandR": "16.2.58"
         }
       },
       "ActualLab.Fusion.Blazor": {
@@ -112,9 +112,9 @@
       },
       "Microsoft.AspNetCore.App.Internal.Assets": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "Mc4ywjacnewbl9TPTfRaBxGpBJudLEHCpJrG4digzG5v32aJkC1PwCDHwSq0nPiuMftMVAqnlhl6nKZpW60Gwg=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "zg+7eHdQl5MJqpSFvLN/SyfuxiMo7nM3QZY9KnOU8J1uZQ6aPToYYr58Qrmhp4pVHfxvpms5dP4dkSwsIZvO9g=="
       },
       "Microsoft.AspNetCore.Components.WebAssembly": {
         "type": "Direct",
@@ -170,15 +170,15 @@
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ip8/LkbVXCEuHXMQnySmDfEk0ggxwmpE91sv5gyiDr0V9YHocO2Sy0GqrT6RYunyuIMpIjse5To5t3mom8NtSg=="
       },
       "Microsoft.NET.Sdk.WebAssembly.Pack": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "fvNAQsY36JwF/UNNkcPw+jEbcfHCNVkqKlgL7PBlolyXa+rSODtI5bQ4QLl3jr3QyRIAC6bIXGpXghH35+jI0w=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "MJlSAho/2ERB0QmNTs/7qhZ/y9z14M7v56UAi2H4Q4ARqGWHSaXa0ROI4HRUXzzsX2o2Vl3S+BFe+1r7ieHadA=="
       },
       "Microsoft.SourceLink.GitHub": {
         "type": "Direct",
@@ -226,40 +226,40 @@
       },
       "ActualLab.CommandR": {
         "type": "Transitive",
-        "resolved": "16.1.13",
-        "contentHash": "k0U1om96UpL974oWhh9G3Fn5D2lJWxgTW8VeFCr0k6SX6Qhq+dburBqc0aEL/KPyZGNp9/JNHNdrCXWQHkD/Bg==",
+        "resolved": "16.2.58",
+        "contentHash": "JdpxPiTby3mDqRglQl28aUmzWZwp+YMshsFpMA+mFDqg8W+Thf891DRtJpwVd7rN6xan8ASeQbGcguJWDi6Xuw==",
         "dependencies": {
-          "ActualLab.Rpc": "16.1.13"
+          "ActualLab.Rpc": "16.2.58"
         }
       },
       "ActualLab.Core": {
         "type": "Transitive",
-        "resolved": "16.1.13",
-        "contentHash": "50JBGAObkD84TYU9t/5zwENBzaRBDd8vXZxEe8s+9xZSbO+FFMdHNu1Tc0HBAA6tP0MYKd/1zZPXL8zrcWrDqA==",
+        "resolved": "16.2.58",
+        "contentHash": "SPAKwzb7vyaBxQisibwSZBFvPS9uu3qwr6eh0RyotggKamkk6fHTbo/Xq6cdqibJqkwn8YAm4Ob75+ob65RklQ==",
         "dependencies": {
-          "MessagePack": "[3.1.12, 4.0.0)",
+          "MessagePack": "4.0.0",
           "Microsoft.Extensions.Configuration.Binder": "11.0.0",
           "Microsoft.Extensions.DependencyInjection": "11.0.0",
           "Microsoft.Extensions.Logging": "11.0.0",
           "System.IO.Hashing": "11.0.0",
-          "System.Reactive": "6.1.0",
+          "System.Reactive": "7.0.0",
           "ZString": "2.6.0"
         }
       },
       "ActualLab.Interception": {
         "type": "Transitive",
-        "resolved": "16.1.13",
-        "contentHash": "87OyCq+j8D/2Mx2Z9lRZ9ohmTkjAIaivg5eMqBjS0vG+m0c3Jl7xGW+Y+Kkub0+3jbjpJOD9bA/jfnqtab2hhA==",
+        "resolved": "16.2.58",
+        "contentHash": "MYuMgUvuVfhyPeemv934BOvXDZnoDk+kwL2ytBr5+fErAONd454Xe2Ri81We4njh1miZv+GCj7uk3vcQecP0/Q==",
         "dependencies": {
-          "ActualLab.Core": "16.1.13"
+          "ActualLab.Core": "16.2.58"
         }
       },
       "ActualLab.Rpc": {
         "type": "Transitive",
-        "resolved": "16.1.13",
-        "contentHash": "iQnnhVIP/6xDHJwytZg0uHse/Jv37aIbvv0DW63+VUmwY2H7/oCUV77M1HocHIG2MX+8jjVX84imE3e7u1QA3w==",
+        "resolved": "16.2.58",
+        "contentHash": "vFk6VaIh1JsHsuP6QQdvVPhiURgaIAdIjfrsOYPvmmXh7j4gZxrSJMWNRbVDcFSSXS2Tu4mHYZTo98/+wLyf7Q==",
         "dependencies": {
-          "ActualLab.Interception": "16.1.13"
+          "ActualLab.Interception": "16.2.58"
         }
       },
       "ActualLab.Serialization.MemoryPack": {
@@ -278,23 +278,11 @@
       },
       "MessagePack": {
         "type": "Transitive",
-        "resolved": "3.1.12",
-        "contentHash": "m1QEsd59gUj82ji5tEQbZiyjV6y0F7cYfGVhil6pAlNZpyzR7ze9TucMu4lPpi8cZAV8aNl3D9/T9J1HbFz15Q==",
+        "resolved": "4.0.0",
+        "contentHash": "19yf1A4OnyYMhcen5HCf5dK9nSmLgblyNt2QHDfVhugev99CnH7aC3/CZAxxGMqckSTZPHktQfhI1JzVja71ag==",
         "dependencies": {
-          "MessagePack.Annotations": "3.1.12",
-          "MessagePackAnalyzer": "3.1.12",
-          "Microsoft.NET.StringTools": "17.11.4"
+          "SerializerFoundation": "1.4.2"
         }
-      },
-      "MessagePack.Annotations": {
-        "type": "Transitive",
-        "resolved": "3.1.12",
-        "contentHash": "LdI67sY7F3KK+JsrG02+DP1XFkowaZSoyfL2M88hjm1MOOsjf8amBLAJolV+zxoPUZf3uGbKzq1cMQD8PlpSpA=="
-      },
-      "MessagePackAnalyzer": {
-        "type": "Transitive",
-        "resolved": "3.1.12",
-        "contentHash": "iNSNatPh6bafRUbkQKlClExjpPpd8hiZgfZsodGf7bheIlkizGbMzsJ2mPui8jOHRe4Ky9eg5ou/fFzI7CT3fg=="
       },
       "Microsoft.AspNetCore.Authorization": {
         "type": "Transitive",
@@ -464,15 +452,15 @@
           "Microsoft.JSInterop": "11.0.0"
         }
       },
-      "Microsoft.NET.StringTools": {
-        "type": "Transitive",
-        "resolved": "17.11.4",
-        "contentHash": "mudqUHhNpeqIdJoUx2YDWZO/I9uEDYVowan89R6wsomfnUJQk6HteoQTlNjZDixhT2B4IXMkMtgZtoceIjLRmA=="
-      },
       "Microsoft.SourceLink.Common": {
         "type": "Transitive",
         "resolved": "11.0.100",
         "contentHash": "7BbbX7EWxjEEU1Evc5hPF7aoncC/qq0avTgyUQN7fXXexWbfy4PgDFd35U90wdomwBGkn1zaYTW7kdwxiVdtnQ=="
+      },
+      "SerializerFoundation": {
+        "type": "Transitive",
+        "resolved": "1.4.2",
+        "contentHash": "EA0K1OxHMO04Av1UTkuSEOkS2ZEAThACSZKz6HTY5tzCAUOBMAB+mBFLdEhz8VU6FRZ5CSqarsLl04HWBgTmjA=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
@@ -481,8 +469,8 @@
       },
       "System.Reactive": {
         "type": "Transitive",
-        "resolved": "6.1.0",
-        "contentHash": "M5cCC1ZMkZr9jbSQGTHnVkb5TDN67qWCV7AP8TAHdGkvDlu0puT5NzemESNn9+HkYIDpWpocP68/i+/ame2/2w=="
+        "resolved": "7.0.0",
+        "contentHash": "VYaSP2Kt+45GFnr3q7c/b4awT48VvueOJV4jPjdUXi5MxC9mSUy+HkJYtm8rGZ6fC3tNHG9gBu/YwNAR/FYqhg=="
       },
       "ZString": {
         "type": "Transitive",
@@ -492,7 +480,7 @@
       "blazorinventory.abstractions": {
         "type": "Project",
         "dependencies": {
-          "ActualLab.Fusion": "[16.1.13, )",
+          "ActualLab.Fusion": "[16.2.58, )",
           "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",
           "Meziantou.Analyzer.Annotations": "[1.8.0, )"
