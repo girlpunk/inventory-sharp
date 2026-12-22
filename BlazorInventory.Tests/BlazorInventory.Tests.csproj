@@ -7,6 +7,22 @@
         <IsPackable>false</IsPackable>
         <OutputType>Exe</OutputType>
         <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+
+        <PreserveCompilationContext>true</PreserveCompilationContext>
+
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisLevel>latest</AnalysisLevel>
+        <AnalysisMode>All</AnalysisMode>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <EnablePackageValidation>true</EnablePackageValidation>
+        <EnableStrictModeForBaselineValidation>true</EnableStrictModeForBaselineValidation>
+        <EnableStrictModeForCompatibleFrameworksInPackage>true</EnableStrictModeForCompatibleFrameworksInPackage>
+
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+
+        <RepositoryUrl>https://github.com/girlpunk/inventory-sharp.git</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
     </PropertyGroup>
 
     <ItemGroup>
@@ -27,25 +43,25 @@
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Meziantou.Analyzer" Version="3.0.344">
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.360">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Meziantou.Analyzer.Annotations" Version="1.8.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.0" />
-        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.1" />
+        <PackageReference Include="Roslynator.Analyzers" Version="5.1.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.CodeFixes" Version="5.0.1">
+        <PackageReference Include="Roslynator.CodeFixes" Version="5.1.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.1">
+        <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.1.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3" />
+        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4" />
     </ItemGroup>
 
     <ItemGroup>
