@@ -16,4 +16,7 @@ public interface IItemService : ICRUDService<ItemView>
 
     [ComputeMethod]
     public Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default);
+
+    [ComputeMethod]
+    public Task<ICollection<ItemView>> GetAncestors(Guid id, CancellationToken cancellationToken = default);
 }

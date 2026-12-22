@@ -21,9 +21,9 @@
             Items="@(new List<BitDescriptionList.Item> {
                        new("Name", State.Value.Name),
                        new("Description", State.Value.Description),
-                       new("Parent", State.Value.ParentId.ToString()),
+                       new("Parent", Template:Parents),
                        new("Created", State.Value.Created.Humanize()),
-                       new("Tags", null) {Template = TagsWidget},
+                       new("Tags") {Template = TagsWidget},
                    })">
         </BitDescriptionList>
 
@@ -61,4 +61,5 @@ else
 
 @code {
     private RenderFragment TagsWidget => @<TagsWidget ItemId="@Id"/>;
+    private RenderFragment Parents => @<ParentsWidget ItemId="@Id"/>;
 }

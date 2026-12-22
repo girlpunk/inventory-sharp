@@ -48,4 +48,32 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
     }
+
+    public virtual async Task<ICollection<ItemView>> GetAncestors(Guid id, CancellationToken cancellationToken = default)
+    {
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
+
+        var item = await dbContext.Items.SingleOrDefaultAsync(i => i.Id == id, cancellationToken).ConfigureAwait(false);
+        if (item?.Parent == null)
+            return [];
+
+        var parents = new List<Item>() { item };
+        var iterations = 25;
+        while (iterations > 0)
+        {
+            var last = parents.Last();
+            if (last.Parent == null || parents.Contains(last.Parent))
+                break;
+
+            parents.Add(last.Parent);
+            iterations--;
+        }
+
+        return
+        [
+            .. parents
+                .Select(static i => i.Adapt<ItemView>())
+                .Reverse()
+        ];
+    }
 }

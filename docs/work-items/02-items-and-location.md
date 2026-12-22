@@ -12,7 +12,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
 
 ## Items
 
-- [ ] **I-01 — Item details: clickable breadcrumb containment path**
+- [X] **I-01 — Item details: clickable breadcrumb containment path**
 
   **Deps:** F-01
 

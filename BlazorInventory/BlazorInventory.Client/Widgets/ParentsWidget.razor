@@ -1,0 +1,5 @@
+@using BlazorInventory.Abstractions.Service
+@inherits ActualLab.Fusion.Blazor.ComputedStateComponent<ICollection<ItemView>>
+@inject IItemService ItemService
+
+<BitBreadcrumb Items="BreadcrumbItems" />
