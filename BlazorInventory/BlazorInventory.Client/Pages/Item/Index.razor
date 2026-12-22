@@ -14,7 +14,7 @@
         <BitButton Href="/Item/Create" Color="BitColor.Primary">New</BitButton>
     </BitGrid>
 
-    <BitDataGrid TItem="ItemView" Items="State.Value" KeyField="static p => p.Id">
+    <BitDataGrid TItem="ItemView" Items="State.Value" KeyField="static p => p.Id!">
         <Columns>
             <BitDataGridColumn Title="Name" Property="static r => r.Name" Sortable/>
             <BitDataGridColumn Title="Description" Property="static r => r.Description" Sortable/>

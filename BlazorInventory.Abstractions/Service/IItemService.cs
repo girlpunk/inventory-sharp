@@ -17,6 +17,15 @@ public interface IItemService : ICRUDService<ItemView>
     [ComputeMethod]
     public Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Get parents, grandparents, etc, of a given item
+    /// </summary>
     [ComputeMethod]
     public Task<ICollection<ItemView>> GetAncestors(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// items where `ParentId is null`
+    /// </summary>
+    [ComputeMethod]
+    public Task<ICollection<ItemView>> ListRoots(CancellationToken cancellationToken = default);
 }

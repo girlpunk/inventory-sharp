@@ -44,7 +44,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   **Verify:** In the test environment, open a deeply nested item (seed a few
   levels if needed via the create page), check crumbs and navigation.
 
-- [ ] **I-02 — Hierarchical tree browsing (folder view)**
+- [X] **I-02 — Hierarchical tree browsing (folder view)**
 
   **Deps:** I-01
 

@@ -1,0 +1,26 @@
+@page "/Item/Tree"
+@attribute [Authorize]
+@using BlazorInventory.Abstractions.Service
+@inject IItemService ItemService
+
+<BitGrid Alignment="BitAlignment.End" Spacing="10">
+    <BitButton Href="/Item/Create" Color="BitColor.Primary">New</BitButton>
+</BitGrid>
+
+<BitDataGrid Items="@LazyTreeRoots" KeyField="static n => n.Id!"
+             OnLoadChildren="LoadChildrenAsync">
+    <Columns>
+        <BitDataGridColumn Title="Name" Property="static r => r.Name" Sortable/>
+        <BitDataGridColumn Title="Description" Property="static r => r.Description" Sortable/>
+        <BitDataGridColumn Title="Actions">
+            <Template>
+                <BitButton href="@($"/Item/{context.Id}")" class="btn btn-ghost btn-xs">Details</BitButton>
+            </Template>
+        </BitDataGridColumn>
+    </Columns>
+    <EmptyTemplate>
+        <BitEmptyState Title="No items found">
+            <BitButton href="/Item/Create" Color="BitColor.Primary">New</BitButton>
+        </BitEmptyState>
+    </EmptyTemplate>
+</BitDataGrid>

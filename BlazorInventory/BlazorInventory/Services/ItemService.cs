@@ -76,4 +76,14 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
                 .Reverse()
         ];
     }
+
+    public virtual async Task<ICollection<ItemView>> ListRoots(CancellationToken cancellationToken = default)
+    {
+        await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
+        return await dbContext.Items
+            .Where(static i => i.ParentId == null)
+            .ProjectToType<ItemView>()
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+    }
 }
