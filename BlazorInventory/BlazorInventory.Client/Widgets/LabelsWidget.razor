@@ -10,6 +10,7 @@
     @foreach (var label in State.Value)
     {
         <BitDescriptionList
+            @key="label.Id"
             Items="@(new List<BitDescriptionList.Item> {
                        new("Created", label.Created.Humanize()),
                        new("Foreign Server ID", label.ForeignServerId.ToString(), Pre: true),

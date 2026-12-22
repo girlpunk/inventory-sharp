@@ -9,7 +9,7 @@
     {
         @foreach (var tag in State.Value)
         {
-            <BitTag>
+            <BitTag  @key="tag.Tag">
                 <BitTooltip Text="@tag.Updated.Humanize()">
                     @tag.Tag
                 </BitTooltip>

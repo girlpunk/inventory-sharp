@@ -2,14 +2,14 @@
 {
     <BitText Typography="BitTypography.H4">@Title</BitText>
 }
-<BitGrid Columns="2" Spacing="0" Class="bit-desc">
+<BitGrid Columns="2" Class="bit-desc">
     @foreach (var item in Items)
     {
         <div class="bit-desc__item">
-            <BitGridItem Class="bit-desc__label">
+            <BitGridItem Class="bit-desc__label" Xs="1">
                 @item.Label
             </BitGridItem>
-            <BitGridItem Class="bit-desc__value">
+            <BitGridItem Class="bit-desc__value" Xs="1">
                 @if (item.Template == null)
                 {
                         @if (item.Pre)

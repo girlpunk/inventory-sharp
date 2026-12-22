@@ -10,6 +10,7 @@
     @foreach (var scan in State.Value)
     {
         <BitDescriptionList
+            @key="scan.Id"
             Items="@(new List<BitDescriptionList.Item> {
                        new("Label ID", scan.LabelId.ToString(), Pre: true),
                        new("Location", Template: Location(scan)),

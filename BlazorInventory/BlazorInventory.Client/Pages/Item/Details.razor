@@ -8,8 +8,6 @@
 @inject ICommander Commander
 @inject NavigationManager NavigationManager
 
-<TextConnectionStatus />
-
 <WhenException Exception="@State.Error" />
 
 @if (State.ValueOrDefault != null)
@@ -36,7 +34,7 @@
     </BitCard>
 
     <BitCard>
-        <BitGrid>
+        <BitGrid Spacing="16">
             <BitGridItem Lg="4">
                 <BitCard FullWidth>
                     <LabelsWidget ItemId="@Id"/>
