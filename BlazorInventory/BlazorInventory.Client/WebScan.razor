@@ -90,7 +90,6 @@
                 {
                     <BitCard Title="Label">
                         <BitDescriptionList
-                            Column="2"
                             Items="@(new List<BitDescriptionList.Item> {
                                 new("Identifier", LastScan.Label.Identifier),
                                 new("Type", LastScan.Label.LabelType.Humanize()),
@@ -102,7 +101,6 @@
 
                     <BitCard Title="Item">
                         <BitDescriptionList
-                            Column="2"
                             Items="@(new List<BitDescriptionList.Item> {
                                        new("Name", LastScan.Item.Name),
                                        new("Description", LastScan.Item.Description),
@@ -119,7 +117,6 @@
                     {
                         <BitCard Title="Scan">
                             <BitDescriptionList
-                                Column="2"
                                 Items="@(new List<BitDescriptionList.Item> {
                                     new("Scanner", LastScan.Scanner?.Name),
                                     new("Location", $"{LastScan.Scan.Latitude}<br/>{LastScan.Scan.Longitude}"),

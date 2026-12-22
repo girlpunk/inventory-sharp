@@ -13,33 +13,33 @@
 
 <BitGrid Spacing="16">
     <BitGridItem Md="4">
-        <BitCard Title="Total Items">
+        <BitCard Title="Total Items" FullWidth>
             @State.ValueOrDefault?.Items.ToMetric()
         </BitCard>
     </BitGridItem>
     <BitGridItem Md="4">
-        <BitCard Title="Total Labels">
+        <BitCard Title="Total Labels" FullWidth>
         @State.ValueOrDefault?.Labels.ToMetric()
         </BitCard>
     </BitGridItem>
     <BitGridItem Md="4">
-        <BitCard Title="Total Scans">
+        <BitCard Title="Total Scans" FullWidth>
             @State.ValueOrDefault?.Scans.ToMetric()
         </BitCard>
     </BitGridItem>
 </BitGrid>
 
 <BitGrid Spacing="16" Style="margin-top: 24px;">
-    <BitGridItem Xs="12" Sm="12" Md="6" Lg="6" Xl="6">
+    <BitGridItem Xs="12" Sm="12" Md="3" Lg="3" Xl="3">
         <BitButton>Look Up Item</BitButton>
     </BitGridItem>
-    <BitGridItem Xs="12" Sm="12" Md="6" Lg="6" Xl="6">
+    <BitGridItem Xs="12" Sm="12" Md="3" Lg="3" Xl="3">
         <BitButton>Move Item</BitButton>
     </BitGridItem>
-    <BitGridItem Xs="12" Sm="12" Md="6" Lg="6" Xl="6" Style="margin-top: 16px;">
+    <BitGridItem Xs="12" Sm="12" Md="3" Lg="3" Xl="3" Style="margin-top: 16px;">
         <BitButton>Reconcile Location</BitButton>
     </BitGridItem>
-    <BitGridItem Xs="12" Sm="12" Md="6" Lg="6" Xl="6" Style="margin-top: 16px;">
+    <BitGridItem Xs="12" Sm="12" Md="3" Lg="3" Xl="3" Style="margin-top: 16px;">
         <BitButton>Print Labels</BitButton>
     </BitGridItem>
 </BitGrid>

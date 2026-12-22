@@ -2,22 +2,39 @@
 {
     <BitText Typography="BitTypography.H4">@Title</BitText>
 }
-<BitGrid Columns="1" ColumnsSm="2" ColumnsMd="@Column" Spacing="0" Class="bit-desc">
+<BitGrid Columns="2" Spacing="0" Class="bit-desc">
     @foreach (var item in Items)
     {
-        <BitGridItem ColumnSpan="@(item.Span ?? 1)" Class="bit-desc__item">
-            <span class="bit-desc__label">@item.Label</span>
-            <span class="bit-desc__value">@(item.Value)</span>
-            @if (item.Template is not null) { @item.Template }
-        </BitGridItem>
+        <div class="bit-desc__item">
+            <BitGridItem Class="bit-desc__label">
+                @item.Label
+            </BitGridItem>
+            <BitGridItem Class="bit-desc__value">
+                @if (item.Template == null)
+                {
+                        @if (item.Pre)
+                        {
+                            <pre>@item.Value</pre>
+                        }
+                        else
+                        {
+                            @(item.Value)
+                        }
+                }
+                else
+                {
+                    @item.Template
+                }
+            </BitGridItem>
+        </div>
     }
 </BitGrid>
 
 @code {
     [Parameter] public string? Title { get; set; }
-    [Parameter] public int Column { get; set; } = 3;
     [Parameter][EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
 
     public sealed record Item(string? Label = null, string? Value = null,
-        int? Span = null, RenderFragment? Template = null);
+        bool Pre = false,
+        RenderFragment? Template = null);
 }

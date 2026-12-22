@@ -17,7 +17,7 @@
     Logger.LogDebug("State is {ComputedState}", State);
     Logger.LogDebug("Value is {StateValue}", State.Value);
 
-    <BitCard>
+    <BitCard Title="Item Details" FullWidth>
         <BitDescriptionList
             Title="Item Details"
             Items="@(new List<BitDescriptionList.Item> {
@@ -25,11 +25,11 @@
                        new("Description", State.Value.Description),
                        new("Parent", State.Value.ParentId.ToString()),
                        new("Created", State.Value.Created.Humanize()),
-                       new("Labels", null) {Template = TagsWidget},
+                       new("Tags", null) {Template = TagsWidget},
                    })">
         </BitDescriptionList>
 
-        <BitPopConfirm Title="Are you sure delete this task?"
+        <BitPopConfirm Title="Are you sure delete this item?"
                        OnConfirm="@Delete">
             <BitButton Color="BitColor.Error">Delete</BitButton>
         </BitPopConfirm>
@@ -38,17 +38,17 @@
     <BitCard>
         <BitGrid>
             <BitGridItem Lg="4">
-                <BitCard>
+                <BitCard FullWidth>
                     <LabelsWidget ItemId="@Id"/>
                 </BitCard>
             </BitGridItem>
             <BitGridItem Lg="4">
-                <BitCard>
+                <BitCard FullWidth>
                     <ImagesWidget ItemId="@Id"/>
                 </BitCard>
             </BitGridItem>
             <BitGridItem Lg="4">
-                <BitCard>
+                <BitCard FullWidth>
                     <ScansWidget ItemId="@Id"/>
                 </BitCard>
             </BitGridItem>

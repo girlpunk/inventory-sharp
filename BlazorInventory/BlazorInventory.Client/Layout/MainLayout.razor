@@ -5,7 +5,7 @@
 @inherits LayoutComponentBase
 @inject IHostEnvironment Env
 
-<BitContainer MaxWidth="960px" >
+<BitContainer>
     <BitLayout>
         <Header>
             <BitHeader Class="header" Alignment="BitAlignment.SpaceBetween">
@@ -61,7 +61,9 @@
         </Header>
 
         <Main>
-            @Body
+            <div style="padding: 16px;">
+                @Body
+            </div>
         </Main>
 
         <Footer>
