@@ -7,14 +7,15 @@
 
 <h3>Details</h3>
 
-<BitDescriptionList Title="Scan Details" Bordered Size="DescriptionsSize.Middle"
-                    Items="@(new List<BitDescriptionList.Item> {
-                               new("Label ID", State.Value.LabelId.ToString()),
-                               new("Location", $"<pre>@State.Value.Latitude</pre><br/><pre>@State.Value.Longitude</pre>"),
-                               new("Scanned", State.Value.Scanned.Humanize()),
-                               new("Scanner", State.Value.ScannerId.ToString()),
-                               new("Scan Type", State.Value.ScanType.Humanize()),
-                           })"/>
+<BitDescriptionList
+    Title="Scan Details"
+    Items="@(new List<BitDescriptionList.Item> {
+        new("Label ID", State.Value.LabelId.ToString()),
+        new("Location", $"<pre>@State.Value.Latitude</pre><br/><pre>@State.Value.Longitude</pre>"),
+        new("Scanned", State.Value.Scanned.Humanize()),
+        new("Scanner", State.Value.ScannerId.ToString()),
+        new("Scan Type", State.Value.ScanType.Humanize()),
+    })" />
 
 @if (State is { HasValue: true, Value.Latitude: not null })
 {

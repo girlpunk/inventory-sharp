@@ -409,16 +409,21 @@
       },
       "Bit.BlazorUI": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "R74baNlTl1fUA6VRSw7T8nsAseqLvui9i5HVlV8tgEDw2AGC0TsBglwk8HtUGfrvU2BqC2GLH+nvy0qWnC8XbQ=="
+        "resolved": "11.1.0",
+        "contentHash": "ZhkmL2xiM+gVoOKRM/8aET2j81yOu8JKwcRTTp/KABogvvQ4k1ELrNxc3g0aIrBdKnQtSsj6Fo9EasjD0M/1fA=="
       },
       "Bit.BlazorUI.Extras": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "dS11vTGLE8Y/ny6fuFvu1oIreGZNeyAk7nXG6n4kCc65TAATuHNHDPj8z+rG/DGxZxSRXK4zDocfOYG7xOlw6A==",
+        "resolved": "11.1.0",
+        "contentHash": "i2H7lmSQftnYqIJk+vfPsIzYatNaIuxq/0QduBJ6rDUMM58sIpx8zTTLH5sgsvGfDJdV3RQAIHtazObjKPYKYw==",
         "dependencies": {
-          "Bit.BlazorUI": "11.0.0"
+          "Bit.BlazorUI": "11.1.0"
         }
+      },
+      "Bit.BlazorUI.Icons": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "5eSFG7av84ND/33bN7twyNZRsd5EmtU8PT0ZCAv1kJ8LWS1V1+5WyCZtVx1lt52eE5vY6A8mkwPON7zUUZ/LuQ=="
       },
       "Duende.IdentityModel": {
         "type": "Transitive",
@@ -1449,8 +1454,9 @@
           "ActualLab.Fusion.Blazor": "[16.1.13, )",
           "ActualLab.Fusion.Blazor.Authentication": "[16.1.13, )",
           "ActualLab.Fusion.Ext.Contracts": "[16.1.13, )",
-          "Bit.BlazorUI": "[11.0.0, )",
-          "Bit.BlazorUI.Extras": "[11.0.0, )",
+          "Bit.BlazorUI": "[11.1.0, )",
+          "Bit.BlazorUI.Extras": "[11.1.0, )",
+          "Bit.BlazorUI.Icons": "[11.1.0, )",
           "BlazorInventory.Abstractions": "[1.0.0, )",
           "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",

@@ -10,8 +10,6 @@
     @foreach (var scan in State.Value)
     {
         <BitDescriptionList
-            Bordered
-            Size="DescriptionsSize.Middle"
             Column="1"
             Items="@(new List<BitDescriptionList.Item> {
                        new("Label ID", scan.LabelId.ToString()),

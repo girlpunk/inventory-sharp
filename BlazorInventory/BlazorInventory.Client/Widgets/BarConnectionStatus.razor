@@ -3,8 +3,8 @@
 @{
     var kind = State.Value.Kind;
     var icon = kind switch {
-        CircuitConnectionKind.Connected => "cloud",
-        CircuitConnectionKind.Disconnected => "warning",
+        CircuitConnectionKind.Connected => BitIconName.Cloud,
+        CircuitConnectionKind.Disconnected => BitIconName.Warning,
         _ => "minus-circle",
     };
     var color = kind switch {
@@ -20,7 +20,7 @@
 }
 
 <div class="@CssClass">
-    <BitIcon Type="@icon" Style="@($"color: {color};")" />
+    <BitIcon IconName="@icon" Style="@($"color: {color};")" />
     <span Style="@($"color: {color};")" Title="@text">@text</span>
 </div>
 

@@ -18,7 +18,7 @@
         <Columns>
             <BitDataGridColumn Title="Name" Property="static r => r.Name" Sortable/>
             <BitDataGridColumn Title="Description" Property="static r => r.Description" Sortable/>
-            <BitDataGridColumn>
+            <BitDataGridColumn Title="Actions">
                 <Template>
                     <BitButton href="@($"/Item/{context.Id}")" class="btn btn-ghost btn-xs">Details</BitButton>
                 </Template>

@@ -5,7 +5,7 @@
 @inject IConfiguration Configuration
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" bit-theme-system bit-theme-persist>
 
 <head>
     <meta charset="utf-8" />
@@ -13,6 +13,7 @@
     <base href="@(Configuration.GetValue<string>("base_path", "/"))" />
     <link href="_content/Bit.BlazorUI/styles/bit.blazorui.css" rel="stylesheet" />
     <link href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css" rel="stylesheet" />
+    <link href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" rel="stylesheet" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["BlazorInventory.styles.css"]" />
     <ImportMap />

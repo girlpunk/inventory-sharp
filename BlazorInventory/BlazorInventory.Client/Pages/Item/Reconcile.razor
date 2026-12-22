@@ -6,7 +6,7 @@
 
 <h3>Reconciliation</h3>
 
-<BitGrid Orientation="Orientation.Horizontal">
+<BitGrid>
     <BitGridItem>
         <BitCard Style="width: 300px;">
             <BitText Typography="BitTypography.Overline">Outstanding Items</BitText>
@@ -14,16 +14,16 @@
         </BitCard>
 
         <BitGrid Style="max-height: 500px;">
-            <BitGridItem Xs="12">
+            <BitGridItem Xs="6">
                 Remaining:
                 <ul>
-                @foreach (var item in OutstandingItems)
-                {
-                    <li>@item.Name</li>
-                }
+                    @foreach (var item in OutstandingItems)
+                    {
+                        <li>@item.Name</li>
+                    }
                 </ul>
             </BitGridItem>
-            <BitGridItem Xs="12">
+            <BitGridItem Xs="6">
                 Completed:
                 <ul>
                     @foreach (var item in CompletedItems)

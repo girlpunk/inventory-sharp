@@ -5,7 +5,7 @@
 @inherits AwaitedComputedStateComponent<ItemLabelView>
 @inject ILabelService LabelService
 
-<BitDescriptionList Bordered Title="Label Details" Size="DescriptionsSize.Middle"
+<BitDescriptionList Title="Label Details"
                     Items="@(new List<BitDescriptionList.Item> {
                                new("Created", State.Value.Created.Humanize()),
                                new("Foreign Server", State.Value.ForeignServerId.ToString()),

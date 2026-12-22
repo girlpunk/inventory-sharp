@@ -9,7 +9,7 @@
 {
     @foreach (var label in State.Value)
     {
-        <BitDescriptionList Bordered Size="DescriptionsSize.Middle" Column="1"
+        <BitDescriptionList Column="1"
                             Items="@(new List<BitDescriptionList.Item> {
                                        new("Created", label.Created.Humanize()),
                                        new("Foreign Server ID", label.ForeignServerId.ToString()),
