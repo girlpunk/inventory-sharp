@@ -1,12 +1,13 @@
+namespace BlazorInventory.Data;
+
 using ActualLab.Fusion.EntityFramework.Operations;
-using BlazorInventory.Data.Models;
+using Models;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BlazorInventory.Data;
-
 /// <inheritdoc />
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options), IDataProtectionKeyContext
 {
     /// <summary>
     /// Other inventory servers we know about
@@ -52,6 +53,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     // public DbSet<DbUserIdentity<long>> AuthUserIdentities { get; protected set; } = null!;
     // public DbSet<DbAuthSessionInfo> AuthSessions { get; protected set; } = null!;
     // public DbSet<DbKeyValue> KeyValues { get; protected set; } = null!;
+
+    public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder builder)

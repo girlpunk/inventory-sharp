@@ -22,6 +22,7 @@ using BlazorInventory.Services;
 using Mapster;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting.StaticWebAssets;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -161,6 +162,9 @@ builder.Services.AddDbContextServices<ApplicationDbContext>(static db =>
     //     QueryTransformer = carts => carts.Include(c => c.Items),
     // });
 });
+
+builder.Services.AddDataProtection()
+    .PersistKeysToDbContext<ApplicationDbContext>();
 
 builder.Services.AddMapster();
 
