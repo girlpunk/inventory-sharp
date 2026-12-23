@@ -447,10 +447,10 @@
       },
       "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "f1MsJi5AhKNa4nas4S/pbO5tr9w8qj4rB3l1O96UFMhZfRs3WUrYCVPmH+dVrUVMTc21bCfiMW7xzuluSVfVtg==",
+        "resolved": "11.0.1",
+        "contentHash": "cNvhcnn9ua7jFBojAd9QSGlgcceMh4MpSrkEDt5LZxGQqryePOEgyAbJ9976OmWUeJA06/PnvJFgpI1DE+Ko+w==",
         "dependencies": {
-          "Microsoft.EntityFrameworkCore.Relational": "11.0.0"
+          "Microsoft.EntityFrameworkCore.Relational": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
@@ -1703,7 +1703,7 @@
           "Microsoft.AspNetCore.Authentication.OpenIdConnect": "[11.0.1, )",
           "Microsoft.AspNetCore.Components.WebAssembly.Server": "[11.0.1, )",
           "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": "[11.0.1, )",
-          "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": "[11.0.0, )",
+          "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": "[11.0.1, )",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "[11.0.1, )",
           "Microsoft.AspNetCore.Identity.UI": "[11.0.1, )",
           "Microsoft.Bcl.Cryptography": "[11.0.1, )",
