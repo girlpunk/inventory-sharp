@@ -19,11 +19,11 @@ public sealed partial class ParentsWidget
 
     private List<BitBreadcrumbItem> BreadcrumbItems =>
     [
-        .. State.Value
+        .. State.ValueOrDefault?
             .Select(static i => new BitBreadcrumbItem
             {
                 Text = i.Name,
                 Href = $"/Item/{i.Id}",
-            })
+            }) ?? []
     ];
 }

@@ -8,7 +8,7 @@
 </BitGrid>
 
 <BitDataGrid Items="@LazyTreeRoots" KeyField="static n => n.Id!"
-             OnLoadChildren="LoadChildrenAsync">
+             OnLoadChildren="LoadChildrenAsync" HasChildrenSelector="static _ => true">
     <Columns>
         <BitDataGridColumn Title="Name" Property="static r => r.Name" Sortable/>
         <BitDataGridColumn Title="Description" Property="static r => r.Description" Sortable/>

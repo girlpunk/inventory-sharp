@@ -1,7 +1,7 @@
-using ActualLab.Fusion;
-using BlazorInventory.Abstractions.ViewModels;
-
 namespace BlazorInventory.Abstractions.Service;
+
+using ActualLab.Fusion;
+using ViewModels;
 
 /// <inheritdoc />
 public interface IItemService : ICRUDService<ItemView>
@@ -18,7 +18,7 @@ public interface IItemService : ICRUDService<ItemView>
     public Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Get parents, grandparents, etc, of a given item
+    /// Get parents, grandparents, etc., of a given item
     /// </summary>
     [ComputeMethod]
     public Task<ICollection<ItemView>> GetAncestors(Guid id, CancellationToken cancellationToken = default);

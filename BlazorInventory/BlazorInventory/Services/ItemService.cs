@@ -1,12 +1,12 @@
-using BlazorInventory.Abstractions.Service;
-using BlazorInventory.Data;
+namespace BlazorInventory.Services;
+
+using Abstractions.Service;
+using Data;
 using Microsoft.EntityFrameworkCore;
 using ActualLab.Fusion;
-using BlazorInventory.Abstractions.ViewModels;
-using BlazorInventory.Data.Models;
+using Abstractions.ViewModels;
+using Data.Models;
 using Mapster;
-
-namespace BlazorInventory.Services;
 
 /// <inheritdoc cref="IItemService"  />
 public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, ItemView>(serviceProvider), IItemService
