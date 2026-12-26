@@ -78,9 +78,9 @@
       },
       "Roslynator.CodeFixes": {
         "type": "Direct",
-        "requested": "[5.1.0, )",
-        "resolved": "5.1.0",
-        "contentHash": "c96IoxbR+IU8u1f1CE9A9olfduzmgSUWWfHU3CI9mHRjl/3fPianfv2M8BKpXbJqu45Vjj3wkSlD8vNhp0sb9A=="
+        "requested": "[5.1.1, )",
+        "resolved": "5.1.1",
+        "contentHash": "0iNSVkHcecVibvDfJOQuc7QTU5QdbtIo86/2t63Wu9hAlxCrKpK+xpCtLC6sIigOCG7zVxRlaBcq88d+20FeYQ=="
       },
       "Roslynator.Formatting.Analyzers": {
         "type": "Direct",
