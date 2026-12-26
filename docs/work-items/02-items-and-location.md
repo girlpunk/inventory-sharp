@@ -125,7 +125,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   parent — the fixed-reader association only applies when the scanner is a fixed
   reader; for the browser scanner leave `parent_item_id` null).
 
-- [ ] **I-04 — Header search: name, description, label code, tags**
+- [/] **I-04 — Header search: name, description, label code, tags**
 
   **Deps:** F-05 (basic search scaffold), L-01 (HumanReadableCode), T-01 (tag values)
 
@@ -155,7 +155,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   **Verify:** In the test environment, search for a known human-readable code, a
   known tag value (e.g. `monitoring:log-id`'s value), and a description fragment.
 
-- [ ] **I-05 — Seed root items (World convention)**
+- [X] **I-05 — Seed root items (World convention)**
 
   **Deps:** I-02 (so the seed is visible/verifiable in the tree)
 

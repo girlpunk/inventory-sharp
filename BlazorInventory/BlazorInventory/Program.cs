@@ -133,6 +133,7 @@ builder.Services.AddPooledDbContextFactory<ApplicationDbContext>(options =>
         npgsql.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery);
     });
     options.UseNpgsqlHintFormatter();
+    options.UseAsyncSeeding(SeedRootItems.SeedAsync);
 
     if (builder.Environment.IsDevelopment())
     {
