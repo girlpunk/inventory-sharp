@@ -2,14 +2,14 @@
 {
     <BitText Typography="BitTypography.H4">@Title</BitText>
 }
-<table class="bit-desc">
+<table>
     @foreach (var item in Items)
     {
-        <tr class="bit-desc__item">
-            <td class="bit-desc__label">
+        <tr>
+            <td>
                 @item.Label
             </td>
-            <td class="bit-desc__value">
+            <td>
                 @if (item.Template == null)
                 {
                         @if (item.Pre)

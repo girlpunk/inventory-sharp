@@ -137,6 +137,7 @@ builder.Services.AddPooledDbContextFactory<ApplicationDbContext>(options =>
     if (builder.Environment.IsDevelopment())
     {
         options.EnableSensitiveDataLogging();
+        options.EnableDetailedErrors();
 
         options.ConfigureWarnings(static warnings =>
         {

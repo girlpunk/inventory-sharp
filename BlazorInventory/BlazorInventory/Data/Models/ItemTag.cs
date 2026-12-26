@@ -19,6 +19,12 @@ public class ItemTag
     public required string Tag { get; set; }
 
     /// <summary>
+    /// Tag value
+    /// </summary>
+    [MaxLength(1024)]
+    public required string Value { get; set; }
+
+    /// <summary>
     /// Item the tag is applied to
     /// </summary>
     public virtual Item Item { get; init; } = null!;

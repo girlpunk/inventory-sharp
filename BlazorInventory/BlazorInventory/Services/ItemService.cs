@@ -51,6 +51,11 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
             .Where(i =>
                 (i.Name != null && i.Name.ToLower().Contains(searchTerm.ToLower()))
                 || (i.Description != null && i.Description.ToLower().Contains(searchTerm.ToLower()))
+                || i.Labels.Any(l => l.Identifier.ToLower().Contains(searchTerm.ToLower()))
+                || i.Tags.Any(t =>
+                    t.Tag.ToLower().Contains(searchTerm.ToLower())
+                    || t.Value.ToLower().Contains(searchTerm.ToLower())
+                )
             )
             .ProjectToType<ItemView>()
             .ToListAsync(cancellationToken)
