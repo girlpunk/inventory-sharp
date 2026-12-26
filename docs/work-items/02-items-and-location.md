@@ -76,7 +76,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   **Verify:** In the test environment, expand the tree down a few levels and
   compare against known data.
 
-- [ ] **I-03 — Move item (explicit parent-set edit)**
+- [X] **I-03 — Move item (explicit parent-set edit)**
 
   **Deps:** I-01 (parent picker reuse), F-01
 

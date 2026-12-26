@@ -1,9 +1,9 @@
 @page "/Item/Create"
 @attribute [Authorize]
 @using ActualLab.CommandR
-@using BlazorInventory.Abstractions.Models
 @using BlazorInventory.Abstractions.Service
 @inject IForeignServerService ForeignServerService
+@inject IItemService ItemService
 @inject ICommander Commander
 @inject NavigationManager NavigationManager
 
@@ -17,7 +17,20 @@
 
         <BitTextField Label="Name" Required="@true" MaxLength="120" Placeholder="Name" @bind-Value="Model.Name"/>
         <BitTextField Label="Description" Multiline="@true" ShowCount="@true" MaxLength="1024" @bind-Value="Model.Description"/>
-        <BitDropdown Label="Parent" @bind-Value="Model.ParentId" TValue="Guid?" TItem="ItemView" />
+
+        <BitDropdown
+            Label="Parent"
+            Responsive
+            ShowSearchBox
+            AutoFocusSearchBox
+            Virtualize
+            ItemsProvider="@GetNewParents"
+            Placeholder="Select an item"
+            SearchBoxPlaceholder="Search item"
+            @bind-Value="Model.ParentId"
+            TItem="BitDropdownItem<Guid>"
+            TValue="Guid?"
+        />
     </div>
 
     <div class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">

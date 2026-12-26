@@ -1,6 +1,8 @@
 namespace BlazorInventory.Abstractions.Service;
 
+using ActualLab.CommandR.Configuration;
 using ActualLab.Fusion;
+using Command;
 using ViewModels;
 
 /// <inheritdoc />
@@ -28,4 +30,7 @@ public interface IItemService : ICRUDService<ItemView>
     /// </summary>
     [ComputeMethod]
     public Task<ICollection<ItemView>> ListRoots(CancellationToken cancellationToken = default);
+
+    [CommandHandler]
+    public Task SetItemParent(SetItemParentCommand command, CancellationToken cancellationToken = default);
 }

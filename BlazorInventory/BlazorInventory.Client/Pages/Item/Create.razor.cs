@@ -1,11 +1,12 @@
-using System.ComponentModel.DataAnnotations;
-using ActualLab.CommandR;
-using BlazorInventory.Abstractions.Command;
-using BlazorInventory.Abstractions.Models;
-using BlazorInventory.Abstractions.ViewModels;
-using Microsoft.AspNetCore.Components;
-
 namespace BlazorInventory.Client.Pages.Item;
+
+using System.ComponentModel.DataAnnotations;
+using Abstractions.Command;
+using Abstractions.Models;
+using Abstractions.ViewModels;
+using ActualLab.CommandR;
+using Bit.BlazorUI;
+using Microsoft.AspNetCore.Components;
 
 public sealed partial class Create
 {
@@ -186,5 +187,24 @@ public sealed partial class Create
 
         Model.ForeignServerId = foreignServer.Id;
         Model.Identifier = url.AbsolutePath;
+    }
+
+    private async ValueTask<BitDropdownItemsProviderResult<BitDropdownItem<Guid>>> GetNewParents(BitDropdownItemsProviderRequest<BitDropdownItem<Guid>> request)
+    {
+        var items = string.IsNullOrWhiteSpace(request.Search)
+            ? await ItemService.List(request.CancellationToken)
+            : await ItemService.Search(request.Search, request.CancellationToken);
+
+        var options = items
+            .Select(static i => new BitDropdownItem<Guid>
+            {
+                Text = i.Name,
+                Value = i.Id!.Value,
+                Data = i,
+                AriaLabel = i.Name,
+                ItemType = BitDropdownItemType.Normal
+            }).ToList();
+
+        return BitDropdownItemsProviderResult.From(options, items.Count());
     }
 }

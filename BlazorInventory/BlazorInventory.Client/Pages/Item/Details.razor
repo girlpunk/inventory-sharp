@@ -59,7 +59,32 @@ else
     <span>Waiting for State...</span>
 }
 
+<BitDialog
+    @bind-IsOpen="_moveDialogOpen"
+    ShowCloseButton="true"
+    OkText="Move"
+    OnOk="@MoveItem">
+    <h2 id="dialog-custom-title">Move Item (change parent)</h2>
+    <BitDropdown
+            @bind-Value="_moveTarget"
+            Label="Select Parent"
+            Responsive
+            ShowSearchBox
+            AutoFocusSearchBox
+            Virtualize
+            ItemsProvider="@GetNewParents"
+            Placeholder="Select an item"
+            SearchBoxPlaceholder="Search"
+            TItem="BitDropdownItem<Guid>"
+            TValue="Guid?"
+            />
+</BitDialog>
+
 @code {
     private RenderFragment TagsWidget => @<TagsWidget ItemId="@Id"/>;
-    private RenderFragment Parents => @<ParentsWidget ItemId="@Id"/>;
+    private RenderFragment Parents =>
+        @<span>
+            <ParentsWidget ItemId="@Id"/>
+            <BitButton OnClick="@(() => _moveDialogOpen = true)">Move</BitButton>
+        </span>;
 }

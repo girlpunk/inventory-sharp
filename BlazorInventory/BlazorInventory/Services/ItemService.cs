@@ -1,12 +1,18 @@
 namespace BlazorInventory.Services;
 
+using Abstractions.Command;
 using Abstractions.Service;
-using Data;
-using Microsoft.EntityFrameworkCore;
-using ActualLab.Fusion;
 using Abstractions.ViewModels;
+using ActualLab;
+using ActualLab.CommandR;
+using ActualLab.CommandR.Configuration;
+using ActualLab.Fusion;
+using ActualLab.Fusion.EntityFramework;
+using ActualLab.Fusion.EntityFramework.Operations;
+using Data;
 using Data.Models;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 /// <inheritdoc cref="IItemService"  />
 public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, ItemView>(serviceProvider), IItemService
@@ -37,6 +43,7 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
         return await dbContext.Items.Where(i => i.ParentId == id).ProjectToType<ItemView>().ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
+    [ComputeMethod]
     public virtual async Task<ICollection<ItemView>> Search(string searchTerm, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
@@ -49,6 +56,7 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
             .ConfigureAwait(false);
     }
 
+    [ComputeMethod]
     public virtual async Task<ICollection<ItemView>> GetAncestors(Guid id, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
@@ -77,6 +85,7 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
         ];
     }
 
+    [ComputeMethod]
     public virtual async Task<ICollection<ItemView>> ListRoots(CancellationToken cancellationToken = default)
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
@@ -85,5 +94,64 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
             .ProjectToType<ItemView>()
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
+    }
+
+    [CommandHandler]
+    public virtual async Task SetItemParent(SetItemParentCommand command, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        ArgumentNullException.ThrowIfNull(command.ItemId);
+
+        var context = CommandContext.GetCurrent();
+        DbOperationScope<ApplicationDbContext>.GetOrCreate(context).Require();
+
+        await using var dbContext = await DbHub.CreateOperationDbContext(cancellationToken).ConfigureAwait(false);
+
+        var item = await DbSet(dbContext).FindAsync(DbKey.Compose(command.ItemId), cancellationToken).ConfigureAwait(false);
+
+        if (item == null)
+            throw new InvalidOperationException("Could not find object to update");
+
+        var oldParentId = item.ParentId;
+
+        if (command.ParentId != null)
+        {
+            var parent = await DbSet(dbContext).FindAsync(DbKey.Compose(command.ParentId.Value), cancellationToken)
+                .ConfigureAwait(false);
+
+            if (command.ParentId != null && parent == null)
+                throw new InvalidOperationException("Could not find parent to update");
+
+            if (command.ParentId == command.ItemId)
+                throw new InvalidOperationException("Cannot make item its own parent");
+
+            var parentTree = await GetAncestors(command.ParentId!.Value, cancellationToken).ConfigureAwait(false);
+            if (parentTree.Select(static p => p.Id).Contains(command.ItemId))
+                throw new InvalidOperationException("Cannot create parent loop");
+
+            item.ParentId = command.ParentId;
+            Invalidation.Defer(() =>
+            {
+                _ = Get(command.ParentId.Value, CancellationToken.None);
+                _ = ListChildren(command.ParentId.Value, CancellationToken.None);
+            });
+        }
+        else
+        {
+            item.ParentId = null;
+            item.Updated = DateTimeOffset.UtcNow;
+            await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        Invalidation.Defer(() =>
+        {
+            _ = Get(item.Id, CancellationToken.None);
+            _ = GetAncestors(command.ItemId, CancellationToken.None);
+            _ = List(CancellationToken.None);
+            _ = ListRoots(CancellationToken.None);
+
+            if (oldParentId != null)
+                _ = ListChildren(oldParentId.Value, CancellationToken.None);
+        });
     }
 }

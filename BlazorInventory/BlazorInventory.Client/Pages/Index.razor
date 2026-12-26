@@ -1,8 +1,10 @@
 @page "/"
 @attribute [Authorize]
+@using ActualLab.CommandR
 @using BlazorInventory.Abstractions.Service
 @using Humanizer
 @inherits AwaitedComputedStateComponent<Index.Counts>
+@inject ICommander Commander
 @inject IItemService ItemService
 @inject ILabelService LabelService
 @inject IScanService ScanService
@@ -43,3 +45,37 @@
         <BitButton>Print Labels</BitButton>
     </BitGridItem>
 </BitGrid>
+
+<BitDialog
+    @bind-IsOpen="_moveDialogOpen"
+    ShowCloseButton="true"
+    OkText="Move"
+    OnOk="@MoveItem">
+    <h2 id="dialog-custom-title">Move Item (change parent)</h2>
+    <BitDropdown
+        @bind-Value="_moveParent"
+        Label="Select Parent"
+        Responsive
+        ShowSearchBox
+        AutoFocusSearchBox
+        Virtualize
+        ItemsProvider="@GetNewParents"
+        Placeholder="Select an item"
+        SearchBoxPlaceholder="Search"
+        TItem="BitDropdownItem<Guid>"
+        TValue="Guid?"
+    />
+    <BitDropdown
+        @bind-Value="_moveTarget"
+        Label="Select Item to be Moved"
+        Responsive
+        ShowSearchBox
+        AutoFocusSearchBox
+        Virtualize
+        ItemsProvider="@GetNewParents"
+        Placeholder="Select an item"
+        SearchBoxPlaceholder="Search"
+        TItem="BitDropdownItem<Guid>"
+        TValue="Guid?"
+    />
+</BitDialog>

@@ -1,7 +1,7 @@
+namespace BlazorInventory.Abstractions.Command;
+
 using System.Reactive;
 using ActualLab.CommandR;
-
-namespace BlazorInventory.Abstractions.Command;
 
 /// <summary>
 /// Set the parent of an item
@@ -16,5 +16,5 @@ public sealed partial record SetItemParentCommand : ICommand<Unit>
     /// <summary>
     /// Item to set as parent
     /// </summary>
-    public Guid ParentId { get; set; }
+    public Guid? ParentId { get; set; }
 }
