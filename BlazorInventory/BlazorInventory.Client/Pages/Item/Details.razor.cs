@@ -22,10 +22,8 @@ public sealed partial class Details
     /// <inheritdoc />
     protected override async Task<ItemView> ComputeState(CancellationToken cancellationToken)
     {
-        Logger.LogDebug("Item Details Compute Called");
         var item = await ItemService.Get(Id, cancellationToken);
 
-        Logger.LogDebug("Item Details Compute Completed: {ItemView}", item);
         return item;
     }
 
@@ -41,7 +39,6 @@ public sealed partial class Details
 
     protected override void OnAfterRender(bool firstRender)
     {
-        Logger.LogDebug("Item After Render Called");
         base.OnAfterRender(firstRender);
     }
 

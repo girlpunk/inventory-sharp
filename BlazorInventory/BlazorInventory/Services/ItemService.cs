@@ -49,8 +49,9 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
         return await dbContext.Items
             .Where(i =>
-                (i.Name != null && i.Name.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase))
-                || (i.Description != null && i.Description.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase)))
+                (i.Name != null && i.Name.ToLower().Contains(searchTerm.ToLower()))
+                || (i.Description != null && i.Description.ToLower().Contains(searchTerm.ToLower()))
+            )
             .ProjectToType<ItemView>()
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
