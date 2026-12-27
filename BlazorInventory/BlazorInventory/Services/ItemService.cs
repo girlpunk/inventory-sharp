@@ -137,6 +137,9 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
                 throw new InvalidOperationException("Cannot create parent loop");
 
             item.ParentId = command.ParentId;
+            item.Updated = DateTimeOffset.UtcNow;
+            await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+
             Invalidation.Defer(() =>
             {
                 _ = Get(command.ParentId.Value, CancellationToken.None);
