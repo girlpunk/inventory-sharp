@@ -8,6 +8,7 @@ using BlazorInventory.Data.Models;
 namespace BlazorInventory.Services;
 
 /// <inheritdoc cref="IForeignServerService" />
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public class ForeignServerService(IServiceProvider serviceProvider)
     : CRUDService<ForeignServer, ForeignServerView>(serviceProvider), IForeignServerService
 {

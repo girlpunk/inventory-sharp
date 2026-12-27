@@ -9,6 +9,7 @@ using Mapster;
 namespace BlazorInventory.Services;
 
 /// <inheritdoc cref="IScanService" />
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public class ScanService(IServiceProvider serviceProvider) : CRUDService<LabelScan, LabelScanView>(serviceProvider), IScanService
 {
     /// <inheritdoc />

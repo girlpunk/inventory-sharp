@@ -15,6 +15,7 @@ using Mapster;
 using Microsoft.EntityFrameworkCore;
 
 /// <inheritdoc cref="IItemService"  />
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, ItemView>(serviceProvider), IItemService
 {
     /// <inheritdoc />

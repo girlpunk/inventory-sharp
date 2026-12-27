@@ -20,6 +20,7 @@ namespace BlazorInventory.Services;
 /// </summary>
 /// <typeparam name="TModel">Object type</typeparam>
 /// <typeparam name="TViewModel">Object type</typeparam>
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public abstract class CRUDService<TModel, TViewModel>(IServiceProvider services) : DbServiceBase<ApplicationDbContext>(services), ICRUDService<TViewModel> where TModel : BaseModel where TViewModel : BaseViewModel
 {
     /// <inheritdoc />

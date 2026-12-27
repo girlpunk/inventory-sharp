@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 namespace BlazorInventory.Services;
 
 /// <inheritdoc />
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public class TagService(IServiceProvider serviceProvider) : DbServiceBase<ApplicationDbContext>(serviceProvider), ITagService
 {
     /// <inheritdoc />

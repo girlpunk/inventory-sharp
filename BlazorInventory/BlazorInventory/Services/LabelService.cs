@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 namespace BlazorInventory.Services;
 
 /// <inheritdoc cref="ILabelService" />
+[DeferredInvalidationMode(DeferredInvalidationMode.Local)]
 public class LabelService(IServiceProvider serviceProvider) : CRUDService<ItemLabel, ItemLabelView>(serviceProvider), ILabelService
 {
     /// <inheritdoc />
