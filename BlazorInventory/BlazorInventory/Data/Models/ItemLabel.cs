@@ -40,6 +40,8 @@ public class ItemLabel : BaseModel
     /// </summary>
     public virtual ForeignServer? ForeignServer { get; init; }
 
+    public virtual ICollection<LabelScan> Scans { get; set; }
+
     /// <summary>
     /// When the label was created
     /// </summary>

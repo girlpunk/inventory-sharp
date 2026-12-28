@@ -68,15 +68,23 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
     {
         await using var dbContext = await DbHub.CreateDbContext(cancellationToken);
 
-        var item = await dbContext.Items.SingleOrDefaultAsync(i => i.Id == id, cancellationToken).ConfigureAwait(false);
-        if (item?.Parent == null)
-            return [];
+        var item = await dbContext.Items
+            .Include(static i => i.Parent)
+            .SingleAsync(i => i.Id == id, cancellationToken)
+            .ConfigureAwait(false);
 
-        var parents = new List<Item>() { item };
+        if (item.Parent == null)
+            return [item.Adapt<ItemView>()];
+
+        var parents = new List<Item> { item };
         var iterations = 25;
         while (iterations > 0)
         {
-            var last = parents.Last();
+            var last = parents[^1];
+            await dbContext.Entry(last)
+                .Reference(static b => b.Parent)
+                .LoadAsync(cancellationToken)
+                .ConfigureAwait(false);
             if (last.Parent == null || parents.Contains(last.Parent))
                 break;
 
@@ -158,7 +166,9 @@ public class ItemService(IServiceProvider serviceProvider) : CRUDService<Item, I
             _ = Get(item.Id, CancellationToken.None);
             _ = GetAncestors(command.ItemId, CancellationToken.None);
             _ = List(CancellationToken.None);
-            _ = ListRoots(CancellationToken.None);
+
+            if (oldParentId == null || command.ParentId == null)
+                _ = ListRoots(CancellationToken.None);
 
             if (oldParentId != null)
                 _ = ListChildren(oldParentId.Value, CancellationToken.None);

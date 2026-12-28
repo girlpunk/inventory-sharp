@@ -34,4 +34,7 @@ public class Scanner : BaseModel
     /// Parent item associated when an item is scanned
     /// </summary>
     public Guid? ParentItemId { get; set; }
+
+    public virtual Item? ParentItem { get; set; }
+    public virtual ICollection<LabelScan> Scans { get; set; }
 }

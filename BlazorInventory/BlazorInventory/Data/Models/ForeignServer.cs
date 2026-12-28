@@ -6,7 +6,7 @@ namespace BlazorInventory.Data.Models;
 /// <summary>
 /// Represents a remote server that labels can belong to
 /// </summary>
-public sealed class ForeignServer : BaseModel
+public class ForeignServer : BaseModel
 {
     /// <summary>
     /// Namespace found in QR style labels

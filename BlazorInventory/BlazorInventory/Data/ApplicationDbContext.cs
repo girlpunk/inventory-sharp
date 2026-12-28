@@ -1,10 +1,10 @@
 namespace BlazorInventory.Data;
 
 using ActualLab.Fusion.EntityFramework.Operations;
-using Models;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 /// <inheritdoc />
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options), IDataProtectionKeyContext
@@ -63,39 +63,91 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         base.OnModelCreating(builder);
 
-        builder.Entity<ItemTag>()
-            .HasKey(static e => new { e.ItemId, e.Tag });
+        builder.Entity<ItemTag>(static b =>
+        {
+            b.HasKey(static e => new { e.ItemId, e.Tag });
 
-        builder.Entity<ForeignServer>()
-            .HasIndex(static f => f.Namespace)
-            .IsUnique();
+            b.HasOne(static t => t.Item)
+                .WithMany(static i => i.Tags)
+                .HasForeignKey(static t => t.ItemId)
+                .HasPrincipalKey(static i => i.Id);
+        });
 
-        builder.Entity<ForeignServer>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+        builder.Entity<ForeignServer>(static b =>
+        {
+            b.HasIndex(static f => f.Namespace)
+                .IsUnique();
 
-        builder.Entity<Item>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
+        });
 
-        builder.Entity<ItemLabel>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+        builder.Entity<Item>(static b =>
+        {
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
 
-        builder.Entity<ItemPhoto>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+            b.HasOne(static i => i.Parent)
+                .WithMany()
+                .HasForeignKey(static i => i.ParentId)
+                .HasPrincipalKey(static i => i.Id);
+        });
 
-        builder.Entity<LabelScan>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+        builder.Entity<ItemLabel>(static b =>
+        {
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
 
-        builder.Entity<Scanner>()
-            .Property(static p => p.Id)
-            .ValueGeneratedOnAdd();
+            b.HasIndex(static l => new { l.ForeignServerId, l.Identifier })
+                .IsUnique();
 
-        builder.Entity<ItemLabel>()
-            .HasIndex(static l => new { l.ForeignServerId, l.Identifier })
-            .IsUnique();
+            b.HasOne(static l => l.Item)
+                .WithMany(static i => i.Labels)
+                .HasForeignKey(static l => l.ItemId)
+                .HasPrincipalKey(static i => i.Id);
+
+            b.HasOne(static l => l.ForeignServer)
+                .WithMany()
+                .HasForeignKey(static l => l.ForeignServerId)
+                .HasPrincipalKey(static f => f.Id);
+        });
+
+        builder.Entity<ItemPhoto>(static b =>
+        {
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            b.HasOne(static p => p.Item)
+                .WithMany(static i => i.Photos)
+                .HasForeignKey(static p => p.ItemId)
+                .HasPrincipalKey(static i => i.Id);
+        });
+
+        builder.Entity<LabelScan>(static b =>
+        {
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            b.HasOne(static s => s.Label)
+                .WithMany(static l => l.Scans)
+                .HasForeignKey(static s => s.LabelId)
+                .HasPrincipalKey(static l => l.Id);
+
+            b.HasOne(static s => s.Scanner)
+                .WithMany(static s => s.Scans)
+                .HasForeignKey(static s => s.ScannerId)
+                .HasPrincipalKey(static s => s.Id);
+        });
+
+        builder.Entity<Scanner>(static b =>
+        {
+            b.Property(static p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            b.HasOne(static s => s.ParentItem)
+                .WithMany()
+                .HasForeignKey(static s => s.ParentItemId)
+                .HasPrincipalKey(static i => i.Id);
+        });
     }
 }

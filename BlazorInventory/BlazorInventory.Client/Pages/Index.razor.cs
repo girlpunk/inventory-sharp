@@ -71,6 +71,6 @@ public partial class Index
 
         await Commander.Call(command);
 
-        _moveDialogOpen = false;
+        _moveTarget = null;
     }
 }

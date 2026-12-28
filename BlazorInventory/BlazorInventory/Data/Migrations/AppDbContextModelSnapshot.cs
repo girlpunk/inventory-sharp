@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226203630_add_TagValue";
+    public override string LastMigrationId => "20261227232751_add_Relations";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -372,6 +372,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("ParentItemId");
+
                 b.ToTable("Scanners");
             });
 
@@ -577,18 +579,27 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("BlazorInventory.Data.Models.LabelScan", b =>
             {
                 b.HasOne("BlazorInventory.Data.Models.ItemLabel", "Label")
-                    .WithMany()
+                    .WithMany("Scans")
                     .HasForeignKey("LabelId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.HasOne("BlazorInventory.Data.Models.Scanner", "Scanner")
-                    .WithMany()
+                    .WithMany("Scans")
                     .HasForeignKey("ScannerId");
 
                 b.Navigation("Label");
 
                 b.Navigation("Scanner");
+            });
+
+        modelBuilder.Entity("BlazorInventory.Data.Models.Scanner", b =>
+            {
+                b.HasOne("BlazorInventory.Data.Models.Item", "ParentItem")
+                    .WithMany()
+                    .HasForeignKey("ParentItemId");
+
+                b.Navigation("ParentItem");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -649,6 +660,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Photos");
 
                 b.Navigation("Tags");
+            });
+
+        modelBuilder.Entity("BlazorInventory.Data.Models.ItemLabel", b =>
+            {
+                b.Navigation("Scans");
+            });
+
+        modelBuilder.Entity("BlazorInventory.Data.Models.Scanner", b =>
+            {
+                b.Navigation("Scans");
             });
 #pragma warning restore 612, 618
     }
