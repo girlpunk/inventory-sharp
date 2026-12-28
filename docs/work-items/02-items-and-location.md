@@ -182,7 +182,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   **Verify:** In the test environment: `psql: select name from items where
   parent_id is null;` shows `World` once after multiple app restarts.
 
-- [ ] **I-06 — Item edit form**
+- [X] **I-06 — Item edit form**
 
   **Deps:** F-01, I-03 (keep move separate; don't duplicate the parent picker here)
 

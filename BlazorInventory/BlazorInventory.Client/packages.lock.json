@@ -80,6 +80,15 @@
         "resolved": "11.2.0",
         "contentHash": "2Y93/jMga37biKLtezIgxDlct6O/bEanuPFX95mJj4+5BWmCWrSBP4svTp5pbSOPw5HhdXxlAAvkl/35xIZWFA=="
       },
+      "Bit.Borm": {
+        "type": "Direct",
+        "requested": "[11.2.0, )",
+        "resolved": "11.2.0",
+        "contentHash": "JWUr79E3A4Ulho7EnoC7oToaVEy7IiH6lNcmDYDOB7ZNxEg6XMwvTKNog9NQH1FBsUQmXNZlTYlfhBJRQiGIyA==",
+        "dependencies": {
+          "Microsoft.AspNetCore.Components.Web": "[11.0.0, 12.0.0)"
+        }
+      },
       "Humanizer.Core": {
         "type": "Direct",
         "requested": "[3.0.10, )",

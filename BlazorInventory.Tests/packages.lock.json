@@ -248,6 +248,14 @@
         "resolved": "11.2.0",
         "contentHash": "2Y93/jMga37biKLtezIgxDlct6O/bEanuPFX95mJj4+5BWmCWrSBP4svTp5pbSOPw5HhdXxlAAvkl/35xIZWFA=="
       },
+      "Bit.Borm": {
+        "type": "Transitive",
+        "resolved": "11.2.0",
+        "contentHash": "JWUr79E3A4Ulho7EnoC7oToaVEy7IiH6lNcmDYDOB7ZNxEg6XMwvTKNog9NQH1FBsUQmXNZlTYlfhBJRQiGIyA==",
+        "dependencies": {
+          "Microsoft.AspNetCore.Components.Web": "[11.0.0, 12.0.0)"
+        }
+      },
       "Duende.IdentityModel": {
         "type": "Transitive",
         "resolved": "7.1.0",
@@ -1734,6 +1742,7 @@
           "Bit.BlazorUI": "[11.2.0, )",
           "Bit.BlazorUI.Extras": "[11.2.0, )",
           "Bit.BlazorUI.Icons": "[11.2.0, )",
+          "Bit.Borm": "[11.2.0, )",
           "BlazorInventory.Abstractions": "[1.0.0, )",
           "Humanizer.Core": "[3.0.10, )",
           "JetBrains.Annotations": "[2026.2.0, )",

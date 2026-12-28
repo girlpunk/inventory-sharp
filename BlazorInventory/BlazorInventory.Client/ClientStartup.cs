@@ -1,4 +1,8 @@
+namespace BlazorInventory.Client;
+
 using System.Diagnostics.CodeAnalysis;
+using Abstractions.Models;
+using Abstractions.Service;
 using ActualLab.Fusion;
 using ActualLab.Fusion.Blazor;
 using ActualLab.Fusion.Blazor.Authentication;
@@ -6,14 +10,10 @@ using ActualLab.Fusion.Extensions;
 using ActualLab.Fusion.UI;
 using ActualLab.OS;
 using ActualLab.Rpc;
-using ActualLab.Serialization;
 using Bit.BlazorUI;
-using BlazorInventory.Abstractions.Models;
-using BlazorInventory.Abstractions.Service;
-using BlazorInventory.Client.Geolocation;
+using Bit.Borm;
+using Geolocation;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-
-namespace BlazorInventory.Client;
 
 [UnconditionalSuppressMessage("Trimming", "IL2026:RequiresUnreferencedCodeAttribute", Justification = "Fine here")]
 public static class ClientStartup
@@ -64,6 +64,8 @@ public static class ClientStartup
         services.AddBitBlazorUIServices();
         services.AddBitBlazorUIExtrasServices(); // Bit.BlazorUI.Extras
 
+        services.AddBorm();
+
         if (hostKind != HostKind.BackendServer)
         {
             // Highly recommended option for client & API servers:
@@ -84,7 +86,7 @@ public static class ClientStartup
 
             // If we're here, hostKind is Client, ApiServer, or SingleServer
             // fusion.AddService<Todos>(ServiceLifetime.Scoped);
-            services.AddScoped(c => new RpcPeerStateMonitor(c.RpcHub(), OSInfo.IsAnyClient ? RpcRef.Default : null));
+            services.AddScoped(static c => new RpcPeerStateMonitor(c.RpcHub(), OSInfo.IsAnyClient ? RpcRef.Default : null));
             services.AddScoped<ICircuitConnectionState, CircuitConnectionState>();
             // services.AddScoped<IUpdateDelayer>(static c => new UpdateDelayer(c.UIActionTracker(), 0.1)); // 0.25s
 

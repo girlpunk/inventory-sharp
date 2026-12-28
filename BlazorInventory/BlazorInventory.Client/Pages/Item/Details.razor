@@ -17,12 +17,14 @@
             Title="Item Details"
             Items="@(new List<BitDescriptionList.Item> {
                        new("Name", State.Value.Name),
-                       new("Description", State.Value.Description),
-                       new("Parent", Template:Parents),
+                       new("Description", Template: Description),
+                       new("Parent", Template: Parents),
                        new("Created", State.Value.Created.Humanize()),
-                       new("Tags") {Template = TagsWidget},
+                       new("Tags", Template: TagsWidget),
                    })">
         </BitDescriptionList>
+
+        <BitButton Href="@($"/Item/{Id}/Edit")">Edit</BitButton>
 
         <BitPopConfirm Title="Are you sure delete this item?"
                        OnConfirm="@Delete">
@@ -84,4 +86,7 @@ else
             <ParentsWidget ItemId="@Id"/>
             <BitButton OnClick="@(() => _moveDialogOpen = true)">Move</BitButton>
         </span>;
+
+    private RenderFragment Description => @<BitMarkdownViewer Markdown="@State.Value.Description"/>;
+
 }

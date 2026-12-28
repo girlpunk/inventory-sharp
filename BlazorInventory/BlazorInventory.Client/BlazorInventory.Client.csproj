@@ -58,6 +58,7 @@
         <PackageReference Include="Bit.BlazorUI" Version="11.2.0" />
         <PackageReference Include="Bit.BlazorUI.Extras" Version="11.2.0" />
         <PackageReference Include="Bit.BlazorUI.Icons" Version="11.2.0" />
+        <PackageReference Include="Bit.Borm" Version="11.2.0" />
         <PackageReference Include="Humanizer.Core" Version="3.0.10" />
         <PackageReference Include="IDisposableAnalyzers" Version="4.0.8">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

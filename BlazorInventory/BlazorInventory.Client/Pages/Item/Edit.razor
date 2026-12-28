@@ -1,1 +1,9 @@
 @page "/Item/{Id:guid}/Edit"
+@using ActualLab.CommandR
+@using Bit.Borm
+@using BlazorInventory.Abstractions.Service
+@inject IItemService ItemService
+@inject ICommander Commander
+@inject NavigationManager NavigationManager
+
+<BormView Definition="_definition" Model="Model" OnValidSubmit="Save" />
