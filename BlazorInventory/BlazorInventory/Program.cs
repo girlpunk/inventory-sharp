@@ -360,6 +360,7 @@ void ConfigureFusionServices()
     AddService<IForeignServerService, ForeignServerService>(fusion, hostKind);
     AddService<IScanService, ScanService>(fusion, hostKind);
     AddService<ITagService, TagService>(fusion, hostKind);
+    AddService<IPhotoService, PhotoService>(fusion, hostKind);
 
     fusion.AddBlazor()
         // .AddAuthentication()

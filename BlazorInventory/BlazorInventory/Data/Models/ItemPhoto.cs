@@ -24,6 +24,12 @@ public class ItemPhoto : BaseModel
     [MaxLength(128)]
     public string? Title { get; set; }
 
+    [MaxLength(128)]
+    public string? ContentType { get; set; }
+
+    [MaxLength(128)]
+    public string? FileName { get; set; }
+
     /// <summary>
     /// When the photo was uploaded
     /// </summary>

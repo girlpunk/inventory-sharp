@@ -1,0 +1,13 @@
+.lightbox-thumb {
+    padding: 0;
+    width: 8rem;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    border: 1px solid var(--bit-clr-brd-sec);
+}
+
+.lightbox-thumb img {
+    width: 100%;
+    display: block;
+}

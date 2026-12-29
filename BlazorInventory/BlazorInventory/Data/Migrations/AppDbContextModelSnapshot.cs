@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227232751_add_Relations";
+    public override string LastMigrationId => "20261229193334_add_ImageMetadata";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -262,9 +262,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
+                b.Property<string>("ContentType")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
                 b.Property<byte[]>("Data")
                     .IsRequired()
                     .HasColumnType("bytea");
+
+                b.Property<string>("FileName")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
 
                 b.Property<Guid>("ItemId")
                     .HasColumnType("uuid");

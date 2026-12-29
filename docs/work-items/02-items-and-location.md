@@ -210,7 +210,7 @@ there is no tree view, no root-item seeding, and no photo upload UI
   **Verify:** In the test environment, edit an item's name, confirm the list and
   details reflect it.
 
-- [ ] **I-07 — Photo upload + display (Images widget)**
+- [X] **I-07 — Photo upload + display (Images widget)**
 
   **Deps:** F-01
 

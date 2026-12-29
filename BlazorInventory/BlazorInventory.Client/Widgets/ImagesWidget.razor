@@ -1,9 +1,55 @@
+@using ActualLab.CommandR
+@using Bit.Borm
+@using BlazorInventory.Abstractions.Service
+@inherits ActualLab.Fusion.Blazor.ComputedStateComponent<ICollection<ItemPhotoView>>
+@inject IPhotoService PhotoService
+@inject ICommander Commander
+
 <h3>ImagesWidget</h3>
 
-@code {
-    /// <summary>
-    /// Item to show images for
-    /// </summary>
-    [Parameter]
-    public Guid ItemId { get; set; }
+@if (State is { HasValue: true, ValueOrDefault: not null })
+{
+    <BitButton OnClick="@OpenAdd">Add</BitButton>
+
+    <BitGrid Columns="3" ColumnsSm="1" ColumnsLg="3">
+    @foreach (var photo in State.Value)
+    {
+        <BitGridItem @key="photo.Id" Xs="1">
+            <button type="button" class="lightbox-thumb" @onclick="() => OpenLightbox(photo)">
+                <img alt="@photo.Title" title="@photo.Title" src="@ToBase64(photo.Data)"/>
+            </button>
+
+            <BitButton OnClick="@(() => OpenEdit(photo))">Edit</BitButton>
+            <BitPopConfirm Title="Are you sure delete this photo?"
+                           OnConfirm="@(() => Delete(photo))">
+                <BitButton Color="BitColor.Error">Delete</BitButton>
+            </BitPopConfirm>
+        </BitGridItem>
+    }
+    </BitGrid>
 }
+else
+{
+    <span>Waiting for State...</span>
+}
+
+<BitImageViewer Src="@ToBase64(_lightboxPhoto?.Data ?? [])"
+                Alt="@_lightboxPhoto?.Title"
+                FullScreenOnly
+                @bind-FullScreen="_isLightboxOpen" />
+
+<BitDialog
+    @bind-IsOpen="_isAddOpen"
+    ShowCloseButton="true"
+    ShowOkButton="false"
+    ShowCancelButton="false">
+    <BormView Definition="@_addDefinition" Model="@Create" OnValidSubmit="@SaveAdd" />
+</BitDialog>
+
+<BitDialog
+    @bind-IsOpen="_isEditOpen"
+    ShowCloseButton="true"
+    ShowOkButton="false"
+    ShowCancelButton="false">
+    <BormView Definition="@_editDefinition" Model="@_lightboxPhoto" OnValidSubmit="@SaveEdit" />
+</BitDialog>
